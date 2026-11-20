@@ -48,7 +48,7 @@ test.describe('Embudo de WhatsApp intacto', () => {
   test('todos los enlaces a WhatsApp son wa.me válidos con mensaje prellenado', async ({ page }) => {
     await page.goto('/');
     const hrefs = await page.locator('a[href*="wa.me"]').evaluateAll((els) => els.map((a) => a.getAttribute('href') ?? ''));
-    expect(hrefs.length).toBeGreaterThanOrEqual(30); // nav, menú, hero, 10 destinos, 5 salidas, 8 alquileres, FAQ, cierre, pie, flotante
+    expect(hrefs.length).toBeGreaterThanOrEqual(35); // nav, menú, hero, 5 tipos de viajero, 10 destinos, 5 salidas, 8 alquileres, FAQ, cierre, pie, flotante
     for (const href of hrefs) {
       expect(href).toMatch(WA_PATTERN);
       expect(decodedText(href).length).toBeGreaterThan(20);
@@ -88,6 +88,26 @@ test.describe('Embudo de WhatsApp intacto', () => {
       expect(decodedText(href)).toBe(
         `Hola, estoy en Europa y quiero consultar disponibilidad y tarifa para la experiencia: ${title}`,
       );
+    }
+  });
+
+  test('cada tipo de viajero abre WhatsApp diciendo con quién se viaja', async ({ page }) => {
+    await page.goto('/');
+    const tiles = page.locator('#como-viajas a[data-traveler]');
+    await expect(tiles).toHaveCount(5);
+    const expected: Record<string, RegExp> = {
+      pareja: /viajamos en pareja/,
+      'luna-de-miel': /luna de miel/,
+      familia: /viajamos en familia/,
+      amigos: /viajamos con amigos/,
+      solo: /viajo por mi cuenta/,
+    };
+    for (const tile of await tiles.all()) {
+      const id = (await tile.getAttribute('data-traveler'))!;
+      const href = (await tile.getAttribute('href'))!;
+      expect(href).toMatch(WA_PATTERN);
+      expect(decodedText(href)).toMatch(expected[id]!);
+      await expect(tile).toHaveAccessibleName(/por WhatsApp \(abre WhatsApp\)/);
     }
   });
 

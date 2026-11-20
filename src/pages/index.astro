@@ -4,6 +4,10 @@ import DestinationsGrid from '../components/DestinationsGrid.astro';
 import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import TravelerTypes from '../components/TravelerTypes.astro';
+import VideoBand from '../components/VideoBand.astro';
+import toscanaImg from '../assets/photos/toscana.jpg';
 import HowItWorks from '../components/HowItWorks.astro';
 import LatamSection from '../components/LatamSection.astro';
 import Navbar from '../components/Navbar.astro';
@@ -22,7 +26,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <Navbar />
   <main id="contenido">
     <Hero />
+    <Intro />
+    <TravelerTypes />
     <DestinationsGrid />
+    <VideoBand
+      slot="band"
+      image={toscanaImg}
+      imageAlt="Hilera de cipreses junto a un campo arado en la Toscana, con la luz dorada del atardecer"
+      caption="Val d'Orcia, Toscana · Italia"
+      eyebrow="Viajar despacio"
+    >
+      Europa no se recorre, <em>se saborea</em>
+    </VideoBand>
     <LatamSection />
     <Rentals />
     <HowItWorks />

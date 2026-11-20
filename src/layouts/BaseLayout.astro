@@ -1,8 +1,10 @@
 ---
 // Layout base: <head> con SEO, fuentes autoalojadas precargadas, Open Graph y datos estructurados.
-// Único JS del sitio: este aviso de cookies y el cierre del menú móvil (ambos inline, < 1 KB).
+// Único JS del sitio (inline, ~2 KB): aviso de cookies, cierre del menú móvil, cabecera
+// transparente sobre el hero y carga diferida de los vídeos de fondo.
 import '../styles/global.css';
 import { Font, getImage } from 'astro:assets';
+import BrandSprite from '../components/BrandSprite.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import { experiences, latamTrips, rentalCategories, site } from '../config/site';
@@ -87,13 +89,13 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <Font cssVariable="--font-newsreader" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-cormorant" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-albert" preload />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f4efe6" />
+    <meta name="theme-color" content="#121214" />
     <meta name="format-detection" content="telephone=no" />
 
     <meta property="og:type" content="website" />
@@ -113,22 +115,8 @@ const jsonLd = {
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d={siWhatsapp.path} /></symbol>
-      <symbol id="i-logo" viewBox="0 0 32 32">
-        <defs><path id="vt-leaf" d="M0 0C1.45-1.51 1.45-3.89 0-5.4-1.45-3.89-1.45-1.51 0 0Z" /></defs>
-        <path d="M16 27.6 8 6.77M16 27.6l8-20.83" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
-        <g fill="currentColor">
-          <use href="#vt-leaf" transform="translate(14.28 23.12) rotate(-61)" />
-          <use href="#vt-leaf" transform="translate(12.22 17.74) rotate(-61)" />
-          <use href="#vt-leaf" transform="translate(10.15 12.37) rotate(-61)" />
-          <use href="#vt-leaf" transform="translate(8 6.77) rotate(-21) scale(.92)" />
-          <use href="#vt-leaf" transform="translate(17.72 23.12) rotate(61)" />
-          <use href="#vt-leaf" transform="translate(19.78 17.74) rotate(61)" />
-          <use href="#vt-leaf" transform="translate(21.85 12.37) rotate(61)" />
-          <use href="#vt-leaf" transform="translate(24 6.77) rotate(21) scale(.92)" />
-          <path d="M16 5.54l.77 2.3 2.3.77-2.3.77L16 11.66l-.77-2.3-2.3-.77 2.3-.77z" />
-        </g>
-      </symbol>
     </svg>
+    <BrandSprite />
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <slot />
     <FloatingWhatsApp />
@@ -136,32 +124,57 @@ const jsonLd = {
 
     <script is:inline>
       (function () {
-        var KEY = 'vt-cookie-consent';
-        var banner = document.getElementById('cookie-banner');
-        if (!banner) return;
-        var stored = null;
+        var d = document, KEY = 'vt-cookie-consent';
+        // Aviso de cookies
+        var banner = d.getElementById('cookie-banner'), stored = null;
         try { stored = localStorage.getItem(KEY); } catch (e) {}
-        if (stored) document.documentElement.dataset.cookieConsent = stored;
-        else banner.hidden = false;
-
-        document.addEventListener('click', function (e) {
+        if (stored) d.documentElement.dataset.cookieConsent = stored;
+        else if (banner) banner.hidden = false;
+        d.addEventListener('click', function (e) {
           var t = e.target instanceof Element ? e.target : null;
           if (!t) return;
-          var choice = t.closest('#cookie-banner button[data-consent]');
-          if (choice) {
-            var value = choice.getAttribute('data-consent');
-            try { localStorage.setItem(KEY, value); } catch (err) {}
-            document.documentElement.dataset.cookieConsent = value;
+          var c = t.closest('#cookie-banner button[data-consent]');
+          if (c) {
+            var v = c.getAttribute('data-consent');
+            try { localStorage.setItem(KEY, v); } catch (err) {}
+            d.documentElement.dataset.cookieConsent = v;
             banner.hidden = true;
-            // Punto de enganche para cargar analítica SOLO si value === 'all'.
-            document.dispatchEvent(new CustomEvent('vt:consent', { detail: value }));
+            // Punto de enganche para cargar analítica SOLO si v === 'all'.
+            d.dispatchEvent(new CustomEvent('vt:consent', { detail: v }));
             return;
           }
-          if (t.closest('[data-cookie-settings]')) {
-            banner.hidden = false;
-            banner.querySelector('[data-consent]').focus();
+          if (t.closest('[data-cookie-settings]')) { banner.hidden = false; banner.querySelector('[data-consent]').focus(); return; }
+          // Menú móvil: se cierra al elegir un enlace
+          if (t.closest('#menu-movil a')) d.getElementById('menu-movil').hidePopover();
+          // Pausa / reanuda un vídeo de fondo
+          var b = t.closest('[data-video-toggle]');
+          if (b) {
+            var vid = d.getElementById(b.getAttribute('aria-controls')), off = !vid.paused;
+            vid.dataset.paused = off ? '1' : '';
+            off ? vid.pause() : vid.play();
+            b.setAttribute('aria-pressed', String(off));
           }
         });
+        if (!('IntersectionObserver' in window)) return;
+        // Cabecera transparente mientras el hero está debajo
+        var h = d.querySelector('[data-header]'), hero = d.querySelector('[data-hero]');
+        if (h && hero) new IntersectionObserver(function (e) { h.classList.toggle('is-over', e[0].isIntersecting); }, { rootMargin: '-90px 0px 0px 0px' }).observe(hero);
+        // Vídeos de fondo: después de la carga, sin «reducir movimiento» ni ahorro de datos
+        var vids = d.querySelectorAll('video[data-ambient]'), cn = navigator.connection;
+        if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches || (cn && cn.saveData)) return;
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var v = e.target, s = v.dataset;
+            if (!e.isIntersecting) return v.pause();
+            if (!v.src) {
+              var av1 = v.canPlayType('video/mp4; codecs="av01.0.08M.08"') == 'probably', p = innerHeight > innerWidth && s.h264V;
+              v.src = p ? (av1 ? s.av1V : s.h264V) : av1 ? s.av1 : s.h264;
+              v.addEventListener('playing', function () { v.classList.add('is-playing'); var btn = d.querySelector('[aria-controls="' + v.id + '"]'); if (btn) btn.hidden = false; }, { once: true });
+            }
+            if (!s.paused) v.play().catch(function () {});
+          });
+        }, { rootMargin: '200px 0px' });
+        addEventListener('load', function () { vids.forEach(function (v) { io.observe(v); }); });
       })();
     </script>
   </body>

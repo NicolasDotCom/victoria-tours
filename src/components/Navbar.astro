@@ -1,12 +1,14 @@
 ---
-// Cabecera fija minimalista. En móvil, el menú es un popover nativo (Esc y clic fuera lo cierran
-// sin JS); solo 1 línea de JS para cerrarlo al elegir un enlace.
+// Cabecera. En la portada empieza transparente sobre el vídeo (clase is-over) y se vuelve sólida
+// al bajar: lo decide un IntersectionObserver de BaseLayout. Sin JS se queda transparente solo
+// mientras el hero está debajo. En móvil, el menú es un popover nativo (Esc y clic fuera lo
+// cierran sin JS).
 import { getWhatsAppUrl, site, whatsappMessages } from '../config/site';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 
 interface Props {
-  /** En las páginas legales los anclajes apuntan a la portada. */
+  /** En las páginas legales los anclajes apuntan a la portada y la cabecera es sólida. */
   onHome?: boolean;
 }
 const { onHome = true } = Astro.props;
@@ -23,17 +25,17 @@ const links = [
 const whatsappHref = getWhatsAppUrl(whatsappMessages.general);
 ---
 
-<header class="site-header">
-  <div class="wrap flex h-[4.5rem] items-center justify-between gap-6">
+<header class:list={['site-header', onHome && 'header-overlay is-over']} data-header>
+  <div class="wrap flex h-[4.75rem] items-center justify-between gap-6 lg:h-[5.5rem]">
     <a href={onHome ? '#top' : '/'} class="-m-1 rounded-sm p-1 no-underline">
-      <Logo />
+      <Logo class="h-11 lg:h-[3.25rem]" />
       <span class="sr-only">, ir al inicio</span>
     </a>
 
     <nav aria-label="Principal" class="hidden lg:block">
-      <ul class="flex items-center gap-7 xl:gap-9" role="list">
+      <ul class="flex items-center gap-6 xl:gap-8" role="list">
         {links.map((link) => (
-          <li class:list={[link.wide && 'hidden xl:list-item']}>
+          <li class:list={[link.wide && 'hidden 2xl:list-item']}>
             <a class="nav-link" href={link.href}>{link.label}</a>
           </li>
         ))}
@@ -42,7 +44,7 @@ const whatsappHref = getWhatsAppUrl(whatsappMessages.general);
 
     <div class="flex items-center gap-2">
       <a
-        class="btn btn-primary btn-sm hidden sm:inline-flex"
+        class="btn btn-header btn-sm hidden sm:inline-flex lg:hidden xl:inline-flex"
         href={whatsappHref}
         target="_blank"
         rel="noopener"
@@ -66,8 +68,8 @@ const whatsappHref = getWhatsAppUrl(whatsappMessages.general);
 
   <div id="menu-movil" popover class="mobile-menu">
     <div class="wrap pb-8">
-      <div class="flex h-[4.5rem] items-center justify-between">
-        <Logo />
+      <div class="flex h-[4.75rem] items-center justify-between">
+        <Logo class="h-11" />
         <button class="icon-btn" type="button" popovertarget="menu-movil" popovertargetaction="hide" aria-label="Cerrar menú">
           <Icon name="close" size={20} />
         </button>
@@ -78,7 +80,7 @@ const whatsappHref = getWhatsAppUrl(whatsappMessages.general);
             <li>
               <a class="mobile-menu-link" href={link.href}>
                 {link.label}
-                <Icon name="arrow" size={20} class="text-ink-2" />
+                <Icon name="arrow" size={20} class="text-bronze" />
               </a>
             </li>
           ))}
@@ -93,9 +95,3 @@ const whatsappHref = getWhatsAppUrl(whatsappMessages.general);
     </div>
   </div>
 </header>
-
-<script is:inline>
-  document.getElementById('menu-movil')?.addEventListener('click', function (e) {
-    if (e.target instanceof Element && e.target.closest('a')) this.hidePopover();
-  });
-</script>

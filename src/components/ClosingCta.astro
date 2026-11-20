@@ -1,51 +1,57 @@
 ---
-// Cierre: última llamada a la acción sobre fotografía (tarjeta superpuesta en escritorio).
+// Cierre: última llamada a la acción a pantalla completa, sobre vídeo (o foto) con velo oscuro.
 import { Picture } from 'astro:assets';
 import oportoImg from '../assets/photos/oporto.jpg';
+import { videos } from '../config/media';
 import { getWhatsAppUrl, site, whatsappMessages } from '../config/site';
+import AmbientVideo from './AmbientVideo.astro';
 import Icon from './Icon.astro';
+import VideoControls from './VideoControls.astro';
+
+const poster = videos.closing?.poster;
 ---
 
-<section id="contacto" class="section pt-0" aria-labelledby="contacto-title">
-  <div class="wrap">
-    <div class="relative">
-      <div class="closing-media">
-        <Picture
-          src={oportoImg}
-          formats={['avif']}
-          fallbackFormat="webp"
-          widths={[640, 960, 1440, 2000]}
-          sizes="(min-width: 86rem) 79rem, 92vw"
-          alt="Barcos rabelo cargados de barricas en el río Duero, frente a las casas de colores de la Ribeira de Oporto"
-          quality={50}
-          loading="lazy"
-          decoding="async"
-          style="object-position: 50% 60%"
-        />
-      </div>
+<section id="contacto" class="closing on-dark" aria-labelledby="contacto-title">
+  <div class="closing-bg">
+    <Picture
+      src={poster ?? oportoImg}
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={[640, 960, 1440, 1920, 2400]}
+      sizes="100vw"
+      alt={poster ? videos.closing!.posterAlt! : 'Barcos rabelo cargados de barricas en el río Duero, frente a las casas de colores de la Ribeira de Oporto'}
+      quality={45}
+      loading="lazy"
+      decoding="async"
+      style={poster ? undefined : 'object-position: 50% 60%'}
+    />
+    <AmbientVideo slot="closing" id="video-closing" />
+    <div class="closing-shade" aria-hidden="true"></div>
+  </div>
 
-      <div
-        class="relative -mt-12 mx-3 bg-paper p-7 sm:mx-6 sm:p-10 lg:absolute lg:inset-y-10 lg:left-10 lg:m-0 lg:flex lg:w-[30rem] lg:flex-col lg:justify-center lg:p-12"
+  <div class="closing-inner wrap">
+    <div class="mx-auto max-w-[44rem] text-center reveal">
+      <p class="eyebrow eyebrow-gold eyebrow-center">Tu próximo viaje</p>
+      <h2 id="contacto-title" class="display-2 mt-6 text-paper">Cuéntanos qué viaje <em>quieres vivir</em></h2>
+      <p class="mx-auto mt-6 max-w-[36rem] text-paper/85">
+        Una ruta por Europa, tu primer viaje desde Latinoamérica, una camper para el verano o un velero
+        para una semana: escríbenos sin compromiso y un asesor te responde con disponibilidad real y
+        un precio cerrado en euros.
+      </p>
+      <a
+        class="btn btn-gold btn-lg mt-9"
+        href={getWhatsAppUrl(whatsappMessages.closing)}
+        target="_blank"
+        rel="noopener"
+        data-cta="closing"
       >
-        <p class="eyebrow">Tu próximo viaje</p>
-        <h2 id="contacto-title" class="display-2 mt-5">Cuéntanos qué viaje quieres vivir</h2>
-        <p class="mt-5 text-ink-2">
-          Una ruta por Europa, tu primer viaje desde Latinoamérica, una camper para el verano o un
-          velero para una semana: escríbenos sin compromiso y un asesor te responde con disponibilidad real y un precio cerrado en euros.
-        </p>
-        <a
-          class="btn btn-primary btn-lg mt-8 self-start"
-          href={getWhatsAppUrl(whatsappMessages.closing)}
-          target="_blank"
-          rel="noopener"
-          data-cta="closing"
-        >
-          <Icon name="whatsapp" size={20} />
-          Hablar con un asesor
-          <span class="sr-only">(abre WhatsApp)</span>
-        </a>
-        <p class="small mt-5 text-ink-2">{site.hours}</p>
-      </div>
+        <Icon name="whatsapp" size={20} />
+        Hablar con un asesor
+        <span class="sr-only">(abre WhatsApp)</span>
+      </a>
+      <p class="small mt-5 text-paper/80">{site.hours}</p>
     </div>
   </div>
+
+  <VideoControls slot="closing" target="video-closing" photoCaption="Ribeira de Oporto · Portugal" class="band-foot wrap" />
 </section>

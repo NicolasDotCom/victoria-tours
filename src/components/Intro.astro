@@ -1,0 +1,38 @@
+---
+// Manifiesto breve tras el hero: por qué viajar con un asesor real + las tres garantías clave.
+import Icon from './Icon.astro';
+
+const badges = [
+  { icon: 'chat', title: 'Una persona, no un bot', text: 'Tu asesor te atiende por WhatsApp antes, durante y después del viaje.' },
+  { icon: 'lock', title: 'Pago seguro en euros', text: 'Enlace oficial de Stripe con la verificación de tu banco.' },
+  { icon: 'split', title: 'Paga a tu manera', text: 'Tarjeta, Apple Pay, Google Pay o a plazos con Klarna.' },
+] as const;
+---
+
+<section class="section intro" aria-labelledby="intro-title">
+  <div class="wrap">
+    <div class="mx-auto max-w-[52rem] text-center reveal">
+      <p class="eyebrow eyebrow-center">Victoria Tours</p>
+      <h2 id="intro-title" class="display-2 mt-6">
+        Cada gran viaje empieza con <em>una conversación</em>
+      </h2>
+      <p class="lead mx-auto mt-7 max-w-[40rem]">
+        Nos cuentas cómo quieres sentirte, a qué ritmo te gusta viajar y qué no te puedes perder. Con
+        eso diseñamos una ruta solo para ti: alojamientos con carácter, trayectos sin prisas y
+        experiencias que no salen en las guías.
+      </p>
+    </div>
+
+    <ul class="intro-badges mt-16 lg:mt-20" role="list">
+      {
+        badges.map((b) => (
+          <li class="reveal">
+            <Icon name={b.icon} size={26} class="text-bronze" />
+            <h3 class="mt-4 font-serif text-[1.625rem] leading-tight">{b.title}</h3>
+            <p class="small mt-2 text-ink-2">{b.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

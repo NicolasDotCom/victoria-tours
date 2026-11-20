@@ -11,7 +11,8 @@ test.describe('Rendimiento y arquitectura', () => {
     const inlineBytes = await page
       .locator('script:not([type="application/ld+json"])')
       .evaluateAll((els) => els.reduce((n, s) => n + (s.textContent ?? '').length, 0));
-    expect(inlineBytes).toBeLessThan(2000);
+    // Cookies + menú + cabecera sobre el hero + carga diferida de vídeos: ~2,5 KB en total.
+    expect(inlineBytes).toBeLessThan(3500);
   });
 
   test('sin hojas de estilo bloqueantes ni peticiones a terceros', async ({ page }) => {
@@ -89,6 +90,33 @@ test.describe('Semántica y accesibilidad', () => {
     await expect(first.locator('.faq-answer')).toBeVisible();
     await first.locator('summary').click();
     await expect(first).not.toHaveAttribute('open', '');
+  });
+});
+
+test.describe('Marca y cabecera', () => {
+  test('el logotipo es vectorial, accesible y sale del sprite', async ({ page }) => {
+    await page.goto('/');
+    const logo = page.locator('header svg.logo').first();
+    await expect(logo).toHaveAttribute('role', 'img');
+    await expect(logo).toHaveAttribute('aria-label', 'Victoria Tours');
+    await expect(logo.locator('use')).toHaveAttribute('href', '#vt-logo');
+    await expect(page.locator('symbol#vt-logo')).toHaveCount(1);
+    await expect(page.locator('symbol#vt-mark')).toHaveCount(1);
+  });
+
+  test('la cabecera es transparente sobre el hero y sólida al bajar', async ({ page }) => {
+    await page.goto('/');
+    const header = page.locator('[data-header]');
+    await expect(header).toHaveClass(/is-over/);
+    await page.locator('#latinoamerica').scrollIntoViewIfNeeded();
+    await expect(header).not.toHaveClass(/is-over/);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header).toHaveClass(/is-over/);
+  });
+
+  test('las páginas legales tienen la cabecera sólida', async ({ page }) => {
+    await page.goto('/privacidad');
+    await expect(page.locator('[data-header]')).not.toHaveClass(/is-over/);
   });
 });
 

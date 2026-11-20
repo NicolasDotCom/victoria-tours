@@ -1,110 +1,90 @@
 ---
-// Hero editorial: titular serif + CTA a WhatsApp a la izquierda, fotografía vertical a la derecha.
-// Dirección de arte: recorte cuadrado ligero en móvil/tablet y vertical en escritorio (donde es el LCP).
-// AVIF con respaldo WebP, fetchpriority="high" + loading="eager".
+// Hero a pantalla completa: vídeo de fondo (si existe en config/media.ts) sobre una fotografía
+// que es lo primero que pinta el navegador (LCP: AVIF/WebP, fetchpriority="high").
+// Encuadre horizontal 16:9 en escritorio y vertical 9:16 en móviles en vertical.
 import { getImage } from 'astro:assets';
-import heroImg from '../assets/photos/glacier-express-landwasser.jpg';
+import heroImg from '../assets/photos/lofoten.jpg';
+import { videos } from '../config/media';
 import { getWhatsAppUrl, whatsappMessages } from '../config/site';
+import AmbientVideo from './AmbientVideo.astro';
 import Icon from './Icon.astro';
+import VideoControls from './VideoControls.astro';
 
 const whatsappHref = getWhatsAppUrl(whatsappMessages.hero);
-
-const badges = [
-  { icon: 'chat', text: 'Atención humana inmediata en WhatsApp' },
-  { icon: 'lock', text: 'Pagos protegidos en € vía Stripe' },
-  { icon: 'split', text: 'Financiación flexible con Klarna' },
-] as const;
+// Si hay vídeo con póster, el póster sustituye a la foto (mismo encuadre que el primer fotograma).
+const poster = videos.hero?.poster;
+const imageSrc = poster ?? heroImg;
+const imageAlt = poster
+  ? videos.hero!.posterAlt!
+  : 'Casas de pescadores junto a la bahía de Reine, en las islas Lofoten, bajo montañas al atardecer';
 
 type Format = 'avif' | 'webp';
-// Recorte centrado: en ambos encuadres el tren queda en el tercio superior.
 
-/** Recorte cuadrado (móvil y tablet). */
-async function squareSet(format: Format) {
-  const widths = [480, 640, 800, 1080];
-  const images = await Promise.all(
-    widths.map((w) => getImage({ src: heroImg, width: w, height: w, fit: 'cover', format, quality: 42 })),
-  );
-  return images.map((img, i) => `${img.src} ${widths[i]}w`).join(', ');
-}
-
-/** Encuadre vertical 4:5 (escritorio). */
-async function portraitSet(format: Format) {
-  const widths = [640, 960, 1280];
+async function set(format: Format, widths: number[], ratio: number, quality: number) {
   const images = await Promise.all(
     widths.map((w) =>
-      getImage({ src: heroImg, width: w, height: Math.round(w * 1.25), fit: 'cover', format, quality: 50 }),
+      getImage({ src: imageSrc, width: w, height: Math.round(w * ratio), fit: 'cover', format, quality }),
     ),
   );
   return images.map((img, i) => `${img.src} ${widths[i]}w`).join(', ');
 }
 
-const [portraitAvif, portraitWebp, squareAvif, squareWebp] = await Promise.all([
-  portraitSet('avif'),
-  portraitSet('webp'),
-  squareSet('avif'),
-  squareSet('webp'),
+const LAND = [960, 1440, 1920, 2400];
+const PORT = [480, 640, 828];
+const [landAvif, landWebp, portAvif, portWebp] = await Promise.all([
+  set('avif', LAND, 9 / 16, 40),
+  set('webp', LAND, 9 / 16, 50),
+  set('avif', PORT, 16 / 9, 36),
+  set('webp', PORT, 16 / 9, 45),
 ]);
-const fallback = await getImage({ src: heroImg, width: 960, height: 960, fit: 'cover', format: 'webp', quality: 55 });
-const desktopSizes = '(min-width: 86rem) 38rem, 46vw';
+const fallback = await getImage({ src: imageSrc, width: 1440, height: 810, fit: 'cover', format: 'webp', quality: 55 });
+const portrait = '(orientation: portrait) and (max-width: 63.99rem)';
 ---
 
-<section class="pb-16 pt-8 sm:pt-12 lg:pb-24" aria-labelledby="hero-title">
-  <div class="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-    <div class="lg:col-span-6 lg:pb-10">
-      <p class="eyebrow">Viajes a medida y alquiler de vehículos</p>
-      <h1 id="hero-title" class="display-1 mt-6">
-        Viajes <em>a tu medida</em>, con un experto a un mensaje de distancia
-      </h1>
-      <p class="lead mt-6 max-w-[34rem]">
-        Rutas por Europa, Australia y Asia, viajes a Europa desde Latinoamérica con el vuelo incluido
-        y coches, campers o barcos de alquiler. Un asesor real te atiende por WhatsApp y pagas en
-        euros con un enlace seguro de Stripe.
-      </p>
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="hero-bg">
+    <picture>
+      <source media={portrait} type="image/avif" srcset={portAvif} sizes="100vw" />
+      <source media={portrait} type="image/webp" srcset={portWebp} sizes="100vw" />
+      <source type="image/avif" srcset={landAvif} sizes="100vw" />
+      <source type="image/webp" srcset={landWebp} sizes="100vw" />
+      <img
+        src={fallback.src}
+        width="1440"
+        height="810"
+        alt={imageAlt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <AmbientVideo slot="hero" id="video-hero" />
+    <div class="hero-shade" aria-hidden="true"></div>
+  </div>
 
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-gold">Viajes a medida · Europa, Australia y Asia</p>
+      <h1 id="hero-title" class="display-hero mt-6">
+        Viajes a medida, <em>diseñados contigo</em>
+      </h1>
+      <p class="hero-lead mt-6">
+        Un asesor personal crea tu ruta por Europa o el mundo, también desde Latinoamérica con el vuelo
+        incluido, y te acompaña por WhatsApp de principio a fin.
+      </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <a class="btn btn-primary btn-lg" href={whatsappHref} target="_blank" rel="noopener" data-cta="hero">
+        <a class="btn btn-gold btn-lg" href={whatsappHref} target="_blank" rel="noopener" data-cta="hero">
           <Icon name="whatsapp" size={20} />
           Hablar con un asesor
           <span class="sr-only">(abre WhatsApp)</span>
         </a>
-        <a class="btn btn-ghost btn-lg" href="#destinos">
-          Explorar destinos
+        <a class="btn btn-outline-light btn-lg" href="#destinos">
+          Ver destinos
           <Icon name="arrow" size={18} class="arrow" />
         </a>
       </div>
-
-      <ul class="mt-12 grid grid-cols-1 gap-4 border-t border-line pt-6 sm:grid-cols-3 sm:gap-6" role="list" aria-label="Garantías">
-        {badges.map((badge) => (
-          <li class="flex items-start gap-3 sm:flex-col sm:gap-2.5">
-            <Icon name={badge.icon} size={22} class="mt-0.5 flex-none text-navy sm:mt-0" />
-            <span class="small text-ink">{badge.text}</span>
-          </li>
-        ))}
-      </ul>
     </div>
-
-    <figure class="lg:col-span-6">
-      <div class="hero-media">
-        <picture>
-          <source media="(min-width: 64rem)" type="image/avif" srcset={portraitAvif} sizes={desktopSizes} />
-          <source media="(min-width: 64rem)" type="image/webp" srcset={portraitWebp} sizes={desktopSizes} />
-          <source type="image/avif" srcset={squareAvif} sizes="100vw" />
-          <source type="image/webp" srcset={squareWebp} sizes="100vw" />
-          <img
-            src={fallback.src}
-            width="960"
-            height="960"
-            alt="El tren panorámico Glacier Express cruza el viaducto de piedra de Landwasser entre montañas nevadas, en Suiza"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </picture>
-      </div>
-      <figcaption class="caption mt-3 flex items-baseline justify-between gap-4">
-        <span>Glacier Express sobre el viaducto de Landwasser</span>
-        <span class="whitespace-nowrap">Grisones, Suiza</span>
-      </figcaption>
-    </figure>
   </div>
+
+  <VideoControls slot="hero" target="video-hero" photoCaption="Reine, islas Lofoten · Noruega" class="hero-foot wrap" />
 </section>

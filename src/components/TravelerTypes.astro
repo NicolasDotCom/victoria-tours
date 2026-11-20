@@ -1,0 +1,60 @@
+---
+// «¿Cómo viajas?»: entrada por tipo de viajero. Cada tarjeta abre WhatsApp con un mensaje que ya
+// dice al asesor con quién viaja el cliente.
+import { Picture } from 'astro:assets';
+import { getWhatsAppUrl, travelerTypes } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<section id="como-viajas" class="section pt-0" aria-labelledby="viajas-title">
+  <div class="wrap">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">Empieza por aquí</p>
+        <h2 id="viajas-title" class="display-2 mt-5">¿Con quién viajas?</h2>
+      </div>
+      <p class="small max-w-xs text-ink-2">Elige y escríbenos: tu asesor sabrá desde el primer mensaje qué tipo de viaje buscas.</p>
+    </div>
+
+    <ul class="rail traveler-grid mt-10 lg:mt-14" role="list">
+      {
+        travelerTypes.map((t) => (
+          <li>
+            <a
+              class="traveler"
+              href={getWhatsAppUrl(t.whatsappText)}
+              target="_blank"
+              rel="noopener"
+              data-cta="traveler"
+              data-traveler={t.id}
+            >
+              <div class="traveler-media">
+                <Picture
+                  src={t.image}
+                  formats={['avif']}
+                  fallbackFormat="webp"
+                  widths={[320, 480, 640, 800]}
+                  sizes="(min-width: 86rem) 16rem, (min-width: 64rem) 19vw, (min-width: 40rem) 30vw, 70vw"
+                  alt={t.imageAlt}
+                  quality={50}
+                  loading="lazy"
+                  decoding="async"
+                  style={t.imagePosition ? `object-position: ${t.imagePosition}` : undefined}
+                />
+              </div>
+              <div class="traveler-body">
+                <h3 class="traveler-title">{t.label}</h3>
+                <span class="traveler-line">{t.line}</span>
+                <span class="traveler-cta">
+                  <Icon name="whatsapp" size={15} />
+                  Contar mi viaje<span class="sr-only"> por WhatsApp (abre WhatsApp)</span>
+                  <Icon name="arrow" size={15} class="arrow" />
+                </span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

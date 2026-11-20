@@ -27,22 +27,22 @@ const legal = [
   { href: '/creditos', label: 'Créditos fotográficos' },
 ];
 const year = new Date().getFullYear();
-const titleClass = 'font-sans text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-2';
+const titleClass = 'font-sans text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-gold';
 ---
 
-<footer class="border-t border-line bg-paper-2 pb-10 pt-16 sm:pt-20">
+<footer class="site-footer on-dark bg-night pb-10 pt-16 text-paper sm:pt-24">
   <div class="wrap">
     <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-10">
       <div class="sm:col-span-2 lg:col-span-4">
         <a href={onHome ? '#top' : '/'} class="inline-block no-underline">
-          <Logo />
+          <Logo class="h-14 sm:h-16" />
           <span class="sr-only">, ir al inicio</span>
         </a>
-        <p class="mt-5 max-w-xs text-ink-2">
+        <p class="mt-6 max-w-xs text-sand">
           Viajes a medida por Europa y el mundo, viajes a Europa desde Latinoamérica y alquiler de
           vehículos, con asesor personal. Consulta por WhatsApp y paga en euros con Stripe.
         </p>
-        <p class="small mt-5 text-ink-2">Agencia de viajes · {site.legal.travelAgencyLicense}</p>
+        <p class="small mt-5 text-sand">Agencia de viajes · {site.legal.travelAgencyLicense}</p>
       </div>
 
       <nav class="lg:col-span-2" aria-labelledby="footer-explore">
@@ -62,7 +62,7 @@ const titleClass = 'font-sans text-[0.75rem] font-semibold uppercase tracking-[0
           </li>
           <li><a class="link-plain" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></li>
           <li><a class="link-plain" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
-          <li class="text-ink-2">{site.hours}</li>
+          <li class="text-sand">{site.hours}</li>
         </ul>
       </div>
 
@@ -79,7 +79,7 @@ const titleClass = 'font-sans text-[0.75rem] font-semibold uppercase tracking-[0
       </nav>
     </div>
 
-    <div class="small mt-16 flex flex-col gap-3 border-t border-line pt-6 text-ink-2 lg:flex-row lg:justify-between lg:gap-10">
+    <div class="small mt-16 flex flex-col gap-3 border-t border-night-line pt-6 text-sand lg:flex-row lg:justify-between lg:gap-10">
       <p>
         © {year} {site.legal.company} · NIF {site.legal.nifCif} · {fullAddress}
       </p>

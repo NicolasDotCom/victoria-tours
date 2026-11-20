@@ -20,15 +20,16 @@ export default defineConfig({
   },
   fonts: [
     {
-      // Newsreader estática: corte óptico de titular (opsz 40), peso 400, subconjunto latino: ~22 KB.
+      // Cormorant Garamond: la misma familia del logotipo. Peso 500 estático recortado a latín
+      // (~20 KB) + cursiva 500 (~21 KB).
       provider: fontProviders.local(),
-      name: 'Newsreader Display',
-      cssVariable: '--font-newsreader',
+      name: 'Cormorant Garamond',
+      cssVariable: '--font-cormorant',
       fallbacks: ['Georgia', 'serif'],
       options: {
         variants: [
-          { src: ['./src/assets/fonts/newsreader-display-normal.woff2'], weight: '400', style: 'normal' },
-          { src: ['./src/assets/fonts/newsreader-display-italic.woff2'], weight: '400', style: 'italic' },
+          { src: ['./src/assets/fonts/cormorant-garamond-500.woff2'], weight: '500', style: 'normal' },
+          { src: ['./src/assets/fonts/cormorant-garamond-italic-500.woff2'], weight: '500', style: 'italic' },
         ],
       },
     },

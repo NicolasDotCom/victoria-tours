@@ -1,32 +1,33 @@
 ---
-// Tarjeta de experiencia. El CTA es el único enlace (no toda la tarjeta), con nombre accesible
-// único por destino para lectores de pantalla. «featured» = tarjeta grande (media fila en escritorio).
+// Tarjeta de destino sobre fondo oscuro: foto vertical a sangre con región, título y duración
+// encima; debajo, la frase gancho y el CTA (único enlace, con nombre accesible único).
 import { Picture } from 'astro:assets';
 import { getWhatsAppUrl, type Experience } from '../config/site';
 import Icon from './Icon.astro';
 
 interface Props {
   experience: Experience;
-  featured?: boolean;
+  /** Tarjeta panorámica (destinos fuera de Europa). */
+  wide?: boolean;
 }
-const { experience: exp, featured = false } = Astro.props;
+const { experience: exp, wide = false } = Astro.props;
 const titleId = `exp-${exp.id}-title`;
-const sizes = featured
-  ? '(min-width: 86rem) 39rem, (min-width: 64rem) 46vw, (min-width: 40rem) 46vw, 80vw'
-  : '(min-width: 86rem) 26rem, (min-width: 64rem) 31vw, (min-width: 40rem) 46vw, 80vw';
+const sizes = wide
+  ? '(min-width: 86rem) 39rem, (min-width: 40rem) 46vw, 82vw'
+  : '(min-width: 86rem) 19rem, (min-width: 64rem) 22vw, (min-width: 40rem) 46vw, 82vw';
 ---
 
 <article
-  class:list={['card relative flex h-full flex-col', featured && 'card-featured']}
+  class:list={['dest-card reveal', wide && 'dest-card-wide']}
   aria-labelledby={titleId}
   data-experience={exp.id}
 >
-  <div class="card-media">
+  <div class="dest-media">
     <Picture
       src={exp.image}
       formats={['avif']}
       fallbackFormat="webp"
-      widths={[400, 560, 720, 960, 1280]}
+      widths={wide ? [480, 720, 960, 1280] : [360, 480, 640, 800, 960]}
       sizes={sizes}
       alt={exp.imageAlt}
       quality={50}
@@ -34,32 +35,24 @@ const sizes = featured
       decoding="async"
       style={exp.imagePosition ? `object-position: ${exp.imagePosition}` : undefined}
     />
-    <span class="card-tag">{exp.duration}</span>
+    <span class="dest-tag">{exp.duration}</span>
+    <div class="dest-overlay">
+      <p class="dest-region">{exp.region}<span class="sr-only">, {exp.duration}</span></p>
+      <h4 id={titleId} class="dest-title">{exp.title}</h4>
+    </div>
   </div>
 
-  <div class="flex flex-1 flex-col pt-6">
-    <p class="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-navy">
-      {exp.region}<span class="sr-only">, {exp.duration}</span>
-    </p>
-    <h4 id={titleId} class="card-title mt-2.5">{exp.title}</h4>
-    <p class="mt-3 text-ink-2">{exp.highlight}</p>
-
-    <p class="sr-only">Incluye:</p>
-    <ul class="check-list small mb-7 mt-5 text-ink" role="list">
-      {exp.includes.map((item) => <li>{item}</li>)}
-    </ul>
-
-    <div class="card-foot">
-      <a
-        class="btn btn-outline card-cta"
-        href={getWhatsAppUrl(exp.whatsappText)}
-        target="_blank"
-        rel="noopener"
-        data-cta="experience"
-      >
-        <Icon name="whatsapp" size={18} />
-        <span>Consultar disponibilidad por WhatsApp<span class="sr-only">: {exp.title} (abre WhatsApp)</span></span>
-      </a>
-    </div>
+  <div class="dest-body">
+    <p class="text-sand">{exp.highlight}</p>
+    <a
+      class="btn btn-outline-light dest-cta"
+      href={getWhatsAppUrl(exp.whatsappText)}
+      target="_blank"
+      rel="noopener"
+      data-cta="experience"
+    >
+      <Icon name="whatsapp" size={17} />
+      <span>Consultar disponibilidad<span class="sr-only"> por WhatsApp: {exp.title} (abre WhatsApp)</span></span>
+    </a>
   </div>
 </article>

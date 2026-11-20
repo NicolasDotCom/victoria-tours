@@ -1,5 +1,5 @@
 ---
-// Catálogo editorial en dos bloques: Europa (2 tarjetas grandes + 6) y Más allá de Europa (2 grandes).
+// Catálogo en bloque oscuro: Europa (8 tarjetas verticales) y Más allá de Europa (2 panorámicas).
 // En móvil, cada bloque es un carrusel con scroll-snap (sin JS).
 import { experiences } from '../config/site';
 import DestinationCard from './DestinationCard.astro';
@@ -9,7 +9,7 @@ const groups = [
   {
     id: 'europa',
     title: 'Europa',
-    note: `${experiences.filter((e) => e.group === 'europa').length} rutas`,
+    note: `${experiences.filter((e) => e.group === 'europa').length} rutas para empezar a soñar`,
   },
   {
     id: 'mundo',
@@ -19,22 +19,19 @@ const groups = [
 ] as const;
 ---
 
-<section id="destinos" class="section border-t border-line" aria-labelledby="destinos-title">
+<section id="destinos" class="section on-dark bg-night text-paper" aria-labelledby="destinos-title">
   <div class="wrap">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-7 reveal">
         <p class="eyebrow">Destinos</p>
-        <h2 id="destinos-title" class="display-2 mt-5">Europa y más allá, con rutas listas para hacerlas tuyas</h2>
+        <h2 id="destinos-title" class="display-2 mt-5">Rutas listas para <em>hacerlas tuyas</em></h2>
       </div>
       <div class="lg:col-span-4 lg:col-start-9">
-        <p class="text-ink-2">
+        <p class="text-sand">
           Son un punto de partida, no un paquete cerrado: tu asesor ajusta fechas, ritmo y
-          alojamientos a lo que buscas.
+          alojamientos a lo que buscas y te envía por WhatsApp un presupuesto cerrado.
         </p>
-        <p class="small mt-3 text-ink-2">
-          Tu asesor te envía por WhatsApp un presupuesto cerrado según fechas, temporada y número de
-          viajeros. Vuelos internacionales no incluidos.
-        </p>
+        <p class="small mt-3 text-sand">Vuelos internacionales no incluidos.</p>
       </div>
     </div>
 
@@ -43,27 +40,27 @@ const groups = [
         const items = experiences.filter((e) => e.group === group.id);
         return (
           <div class="mt-16 lg:mt-24" data-destination-group={group.id}>
-            <div class="flex flex-col gap-1 border-b border-line pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <h3 id={`grupo-${group.id}`} class="font-serif text-[1.75rem] leading-tight tracking-[-0.015em]">
+            <div class="flex flex-col gap-1 border-b border-night-line pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <h3 id={`grupo-${group.id}`} class="font-serif text-[2rem] font-medium leading-tight">
                 {group.title}
               </h3>
-              <p class="small text-ink-2">{group.note}</p>
+              <p class="small text-sand">{group.note}</p>
             </div>
 
             {items.length > 1 && (
-              <p class="small mt-6 flex items-center gap-2 text-ink-2 sm:hidden" aria-hidden="true">
+              <p class="small mt-6 flex items-center gap-2 text-sand sm:hidden" aria-hidden="true">
                 Desliza para ver las {items.length}
                 <Icon name="arrow" size={16} />
               </p>
             )}
             <ul
-              class="rail mt-4 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-16 lg:grid-cols-6"
+              class:list={['rail dest-grid mt-4 sm:mt-10', group.id === 'mundo' && 'dest-grid-wide']}
               role="list"
               aria-labelledby={`grupo-${group.id}`}
             >
               {items.map((exp) => (
-                <li class:list={[exp.featured ? 'lg:col-span-3' : 'lg:col-span-2']}>
-                  <DestinationCard experience={exp} featured={exp.featured} />
+                <li>
+                  <DestinationCard experience={exp} wide={group.id === 'mundo'} />
                 </li>
               ))}
             </ul>

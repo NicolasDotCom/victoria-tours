@@ -105,8 +105,6 @@ export interface Experience {
   id: string;
   /** Bloque del catálogo: rutas por Europa o destinos lejanos. */
   group: 'europa' | 'mundo';
-  /** Tarjeta grande (las dos primeras de Europa y las de fuera de Europa). */
-  featured?: boolean;
   title: string;
   region: string;
   duration: string;
@@ -132,7 +130,6 @@ export const experiences: Experience[] = [
   experience({
     id: 'andalucia',
     group: 'europa',
-    featured: true,
     title: 'Andalucía: Sevilla, Córdoba y Granada',
     region: 'España',
     duration: '7 días',
@@ -145,7 +142,6 @@ export const experiences: Experience[] = [
   experience({
     id: 'provenza',
     group: 'europa',
-    featured: true,
     title: 'Provenza y la Costa Azul',
     region: 'Francia',
     duration: '8 días',
@@ -232,7 +228,6 @@ export const experiences: Experience[] = [
   experience({
     id: 'australia',
     group: 'mundo',
-    featured: true,
     title: 'Australia: Sídney, la Gran Barrera y Uluru',
     region: 'Australia',
     duration: '15 días',
@@ -245,7 +240,6 @@ export const experiences: Experience[] = [
   experience({
     id: 'japon',
     group: 'mundo',
-    featured: true,
     title: 'Japón esencial: Tokio, Hakone y Kioto',
     region: 'Asia · Japón',
     duration: '12 días',
@@ -344,6 +338,74 @@ export const latamPerks = [
   { icon: 'plane', text: 'Vuelo de ida y vuelta incluido desde tu ciudad, con las conexiones más cómodas.' },
   { icon: 'lock', text: 'Pagas en euros con tarjeta internacional, Apple Pay o Google Pay, con un enlace seguro de Stripe.' },
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* ¿Cómo viajas? (entrada por tipo de viajero)                         */
+/* ------------------------------------------------------------------ */
+
+export interface TravelerType {
+  id: string;
+  label: string;
+  /** Una línea: qué cuidamos para ese tipo de viaje. */
+  line: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  imagePosition?: string;
+  whatsappText: string;
+}
+
+/** Mensaje de WhatsApp por tipo de viajero. */
+export function travelerMessage(who: string): string {
+  return `Hola, ${who} y queremos organizar un viaje a medida con ${site.name}. Te cuento lo que tenemos en mente:`;
+}
+
+export const travelerTypes: TravelerType[] = [
+  {
+    id: 'pareja',
+    label: 'En pareja',
+    line: 'Hoteles con encanto, cenas sin prisa y rutas a vuestro ritmo.',
+    image: provenzaImg,
+    imageAlt: 'Pueblo de piedra de Gordes sobre una colina de la Provenza, al atardecer',
+    imagePosition: '55% 50%',
+    whatsappText: travelerMessage('viajamos en pareja'),
+  },
+  {
+    id: 'luna-de-miel',
+    label: 'Luna de miel',
+    line: 'Islas, detalles sorpresa y un viaje que se recuerda siempre.',
+    image: cicladasImg,
+    imageAlt: 'Casas blancas sobre el acantilado de una isla de las Cícladas, frente al mar Egeo',
+    imagePosition: '30% 50%',
+    whatsappText: travelerMessage('vamos de luna de miel'),
+  },
+  {
+    id: 'familia',
+    label: 'En familia',
+    line: 'Trayectos cortos, alojamientos amplios y planes para todas las edades.',
+    image: suizaImg,
+    imageAlt: 'Chalet de madera en un prado verde de los Alpes suizos, con montañas nevadas al fondo',
+    imagePosition: '35% 60%',
+    whatsappText: travelerMessage('viajamos en familia'),
+  },
+  {
+    id: 'amigos',
+    label: 'Con amigos',
+    line: 'Casas para el grupo, catas, barcos y reservas para todos.',
+    image: dueroImg,
+    imageAlt: 'Viñedos en terrazas sobre el río Duero, en el norte de Portugal',
+    imagePosition: '60% 50%',
+    whatsappText: travelerMessage('viajamos con amigos'),
+  },
+  {
+    id: 'solo',
+    label: 'Por tu cuenta',
+    line: 'Rutas seguras, buena conexión y un asesor siempre a un mensaje.',
+    image: islandiaImg,
+    imageAlt: 'Icebergs azules flotando en la laguna glaciar de Jökulsárlón, en Islandia',
+    imagePosition: '55% 50%',
+    whatsappText: `Hola, viajo por mi cuenta y quiero organizar un viaje a medida con ${site.name}. Te cuento lo que tengo en mente:`,
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Alquiler de vehículos (tierra y agua)                               */

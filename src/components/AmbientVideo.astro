@@ -1,0 +1,37 @@
+---
+// Vídeo de fondo decorativo (sin sonido, en bucle). No lleva src: el script de BaseLayout elige
+// el archivo (AV1 o H.264, horizontal o vertical) y lo carga después de la página, solo si el
+// usuario no ha pedido «reducir movimiento» ni ahorro de datos. Debajo queda siempre la foto.
+import { videos, type VideoSlot } from '../config/media';
+
+interface Props {
+  slot: VideoSlot;
+  /** id único: lo usa el botón de pausa (aria-controls). */
+  id: string;
+}
+const { slot, id } = Astro.props;
+const video = videos[slot];
+const dir = '/video/';
+---
+
+{
+  video && (
+    <video
+      id={id}
+      class="ambient-video"
+      data-ambient
+      muted
+      playsinline
+      loop
+      preload="none"
+      disablepictureinpicture
+      disableremoteplayback
+      aria-hidden="true"
+      tabindex="-1"
+      data-h264={`${dir}${video.base}-h.mp4`}
+      data-av1={`${dir}${video.base}-h.av1.mp4`}
+      data-h264-v={video.portrait ? `${dir}${video.base}-v.mp4` : undefined}
+      data-av1-v={video.portrait ? `${dir}${video.base}-v.av1.mp4` : undefined}
+    />
+  )
+}

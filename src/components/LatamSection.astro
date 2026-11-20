@@ -8,9 +8,9 @@ import Icon from './Icon.astro';
 <section id="latinoamerica" class="section bg-paper-2" aria-labelledby="latam-title">
   <div class="wrap grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-x-10">
     <div class="lg:col-span-5 xl:col-span-4">
-      <div class="lg:sticky lg:top-28">
+      <div class="reveal lg:sticky lg:top-28">
         <p class="eyebrow">Desde Latinoamérica</p>
-        <h2 id="latam-title" class="display-2 mt-5">Tu viaje a Europa, con el vuelo incluido</h2>
+        <h2 id="latam-title" class="display-2 mt-5">Tu viaje a Europa, <em>con el vuelo incluido</em></h2>
         <p class="mt-6 text-ink-2">
           Salimos contigo desde Brasil, Colombia, Argentina, Chile o Perú. Buscamos el vuelo que mejor
           te encaja, armamos la ruta por Europa y te acompañamos por WhatsApp desde que haces la maleta
@@ -21,7 +21,7 @@ import Icon from './Icon.astro';
           {
             latamPerks.map((perk) => (
               <li class="flex items-start gap-3">
-                <Icon name={perk.icon} size={22} class="mt-0.5 flex-none text-navy" />
+                <Icon name={perk.icon} size={22} class="mt-0.5 flex-none text-bronze" />
                 <span class="small text-ink">{perk.text}</span>
               </li>
             ))
@@ -42,7 +42,7 @@ import Icon from './Icon.astro';
             latamTrips.map((trip) => (
               <li class="latam-row" data-latam={trip.id}>
                 <div class="min-w-0">
-                  <h3 class="font-serif text-[1.625rem] leading-none tracking-[-0.015em]">{trip.country}</h3>
+                  <h3 class="font-serif text-[2rem] font-medium leading-none">{trip.country}</h3>
                   <p class="small mt-2 text-ink-2">Desde {trip.cities}</p>
                 </div>
                 <div class="min-w-0">

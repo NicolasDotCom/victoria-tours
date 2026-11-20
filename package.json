@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "playwright test",
+    "video": "node scripts/encode-video.mjs",
     "test:ui": "playwright test --ui"
   },
   "dependencies": {

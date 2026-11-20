@@ -1,5 +1,5 @@
 ---
-// Garantía, seguridad bancaria y respaldo europeo — banda en azul marino.
+// Garantía, seguridad bancaria y respaldo europeo — bloque oscuro con acentos en oro.
 import Icon from './Icon.astro';
 import PaymentLogos from './PaymentLogos.astro';
 
@@ -27,14 +27,14 @@ const pillars = [
 ] as const;
 ---
 
-<section id="garantia" class="section on-navy bg-navy text-paper" aria-labelledby="garantia-title">
+<section id="garantia" class="section on-dark bg-night text-paper" aria-labelledby="garantia-title">
   <div class="wrap">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
       <div class="lg:col-span-7">
         <p class="eyebrow">Garantía y seguridad</p>
-        <h2 id="garantia-title" class="display-2 mt-5">Tu reserva, protegida de principio a fin</h2>
+        <h2 id="garantia-title" class="display-2 mt-5">Tu reserva, <em>protegida de principio a fin</em></h2>
       </div>
-      <p class="text-mist lg:col-span-4 lg:col-start-9">
+      <p class="text-sand lg:col-span-4 lg:col-start-9">
         Nunca te pediremos una transferencia a una cuenta personal ni los datos de tu tarjeta por
         chat. Cada reserva se paga con un enlace oficial de Stripe, en euros y con la verificación de
         tu banco.
@@ -45,16 +45,16 @@ const pillars = [
       {
         pillars.map((pillar) => (
           <li>
-            <Icon name={pillar.icon} size={28} class="text-paper" />
-            <h3 class="mt-6 font-serif text-[1.375rem] leading-tight tracking-[-0.01em]">{pillar.title}</h3>
-            <p class="small mt-3 text-mist">{pillar.text}</p>
+            <Icon name={pillar.icon} size={30} class="text-gold" />
+            <h3 class="mt-6 font-serif text-[1.625rem] font-medium leading-tight">{pillar.title}</h3>
+            <p class="small mt-3 text-sand">{pillar.text}</p>
           </li>
         ))
       }
     </ul>
 
     <div class="mt-12 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-      <p class="small max-w-sm text-mist">
+      <p class="small max-w-sm text-sand">
         Pagos en euros (€) con tarjeta, Apple Pay, Google Pay o a plazos con Klarna, procesados por Stripe.
       </p>
       <PaymentLogos />

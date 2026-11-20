@@ -9,3 +9,7 @@
 # Recursos con hash en el nombre: caché inmutable de un año
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Vídeos de fondo: una semana (si cambias un vídeo, cámbiale el nombre o espera a que caduque)
+/video/*
+  Cache-Control: public, max-age=604800

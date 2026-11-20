@@ -18,11 +18,11 @@ const steps = [
 ];
 ---
 
-<section id="como-funciona" class="section border-t border-line" aria-labelledby="como-title">
+<section id="como-funciona" class="section bg-paper-3" aria-labelledby="como-title">
   <div class="wrap grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-center lg:gap-x-10">
     <div class="lg:col-span-6">
       <p class="eyebrow">Cómo funciona</p>
-      <h2 id="como-title" class="display-2 mt-5">Reservar es tan sencillo como enviar un mensaje</h2>
+      <h2 id="como-title" class="display-2 mt-5">Reservar es tan sencillo como <em>enviar un mensaje</em></h2>
       <p class="lead mt-6 max-w-xl">
         Sin carrito, sin formularios y sin letra pequeña. Hablas con una persona que conoce el destino
         y pagas solo cuando todo está confirmado.
@@ -36,7 +36,7 @@ const steps = [
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div>
-                <h3 class="font-serif text-[1.5rem] leading-tight tracking-[-0.01em]">
+                <h3 class="font-serif text-[1.75rem] font-medium leading-tight">
                   <span class="sr-only">Paso {i + 1}: </span>
                   {step.title}
                 </h3>
