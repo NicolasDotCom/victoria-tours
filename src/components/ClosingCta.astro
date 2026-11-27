@@ -1,10 +1,10 @@
 ---
 // Cierre: última llamada a la acción a pantalla completa, sobre vídeo (o foto) con velo oscuro.
-import { Picture } from 'astro:assets';
 import oportoImg from '../assets/photos/oporto.jpg';
 import { backdrop } from '../config/media';
 import { getWhatsAppUrl, site, whatsappMessages } from '../config/site';
 import AmbientVideo from './AmbientVideo.astro';
+import BackdropPicture from './BackdropPicture.astro';
 import Icon from './Icon.astro';
 import VideoControls from './VideoControls.astro';
 
@@ -18,18 +18,7 @@ const bg = backdrop(
 
 <section id="contacto" class="closing on-dark" aria-labelledby="contacto-title">
   <div class="closing-bg">
-    <Picture
-      src={bg.src}
-      formats={['avif']}
-      fallbackFormat="webp"
-      widths={[640, 960, 1440, 1920, 2400]}
-      sizes="100vw"
-      alt={bg.alt}
-      quality={45}
-      loading="lazy"
-      decoding="async"
-      style={bg.position ? `object-position: ${bg.position}` : undefined}
-    />
+    <BackdropPicture bg={bg} widths={[640, 960, 1440, 1920, 2400]} quality={45} />
     <AmbientVideo video="closing" id="video-closing" />
     <div class="closing-shade" aria-hidden="true"></div>
   </div>

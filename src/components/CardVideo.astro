@@ -1,0 +1,29 @@
+---
+// Vídeo corto de una tarjeta (destino o tipo de viajero) sobre su imagen fija, que es su primer
+// fotograma. No lleva src: el script de BaseLayout lo carga solo cuando hace falta. En ordenador
+// se reproduce en bucle mientras el ratón está encima o la tarjeta tiene el foco; en pantallas
+// táctiles, una sola vez (5 s) al quedar la tarjeta a la vista. Nunca con «reducir movimiento» ni
+// con ahorro de datos. Incluye la marca «IA» (Reglamento (UE) 2024/1689, art. 50).
+interface Props {
+  /** Nombre base en public/video/cards/: <base>.mp4 (H.264) y <base>.av1.mp4 (AV1). */
+  base: string;
+}
+const { base } = Astro.props;
+const file = (ext: string) => `/video/cards/${base}${ext}`;
+---
+
+<video
+  class="card-video"
+  data-card-video
+  muted
+  playsinline
+  loop
+  preload="none"
+  disablepictureinpicture
+  disableRemotePlayback
+  aria-hidden="true"
+  tabindex="-1"
+  data-h264={file('.mp4')}
+  data-av1={file('.av1.mp4')}
+></video>
+<span class="ai-chip" aria-hidden="true">IA</span>

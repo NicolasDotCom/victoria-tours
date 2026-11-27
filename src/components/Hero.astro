@@ -1,12 +1,12 @@
 ---
 // Hero a pantalla completa: vídeo de fondo (si existe en config/media.ts) sobre una fotografía
 // que es lo primero que pinta el navegador (LCP: AVIF/WebP, fetchpriority="high").
-// Encuadre horizontal 16:9 en escritorio y vertical 9:16 en móviles en vertical.
-import { getImage } from 'astro:assets';
+// Encuadre horizontal en escritorio y vertical en pantallas en vertical.
 import heroImg from '../assets/photos/lofoten.jpg';
 import { backdrop } from '../config/media';
 import { getWhatsAppUrl, whatsappMessages } from '../config/site';
 import AmbientVideo from './AmbientVideo.astro';
+import BackdropPicture from './BackdropPicture.astro';
 import Icon from './Icon.astro';
 import VideoControls from './VideoControls.astro';
 
@@ -16,45 +16,11 @@ const bg = backdrop(
   heroImg,
   'Casas de pescadores junto a la bahía de Reine, en las islas Lofoten, bajo montañas al atardecer',
 );
-
-async function set(format: 'avif' | 'webp', widths: number[], ratio: number, quality: number) {
-  const images = await Promise.all(
-    widths.map((width) =>
-      getImage({ src: bg.src, width, height: Math.round(width * ratio), fit: 'cover', format, quality }),
-    ),
-  );
-  return images.map((img, i) => `${img.src} ${widths[i]}w`).join(', ');
-}
-
-const LAND = [960, 1440, 1920, 2400];
-const PORT = [480, 640, 828];
-const [landAvif, landWebp, portAvif, portWebp] = await Promise.all([
-  set('avif', LAND, 9 / 16, 40),
-  set('webp', LAND, 9 / 16, 50),
-  set('avif', PORT, 16 / 9, 36),
-  set('webp', PORT, 16 / 9, 45),
-]);
-const fallback = await getImage({ src: bg.src, width: 1440, height: 810, fit: 'cover', format: 'webp', quality: 55 });
-const portrait = '(orientation: portrait) and (max-width: 63.99rem)';
 ---
 
 <section class="hero" data-hero aria-labelledby="hero-title">
   <div class="hero-bg">
-    <picture>
-      <source media={portrait} type="image/avif" srcset={portAvif} sizes="100vw" />
-      <source media={portrait} type="image/webp" srcset={portWebp} sizes="100vw" />
-      <source type="image/avif" srcset={landAvif} sizes="100vw" />
-      <source type="image/webp" srcset={landWebp} sizes="100vw" />
-      <img
-        src={fallback.src}
-        width="1440"
-        height="810"
-        alt={bg.alt}
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
+    <BackdropPicture bg={bg} widths={[960, 1440, 1920, 2400]} quality={40} priority />
     <AmbientVideo video="hero" id="video-hero" />
     <div class="hero-shade" aria-hidden="true"></div>
   </div>

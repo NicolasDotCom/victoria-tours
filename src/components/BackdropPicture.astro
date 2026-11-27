@@ -1,0 +1,55 @@
+---
+// Imagen fija a todo el ancho bajo un vídeo de fondo (cabecera, banda, cierre): AVIF con
+// respaldo WebP y, si el hueco tiene póster vertical, ese encuadre en pantallas en vertical
+// (el mismo criterio con el que BaseLayout elige el vídeo vertical), para que el paso de la
+// imagen al vídeo no cambie el encuadre.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Backdrop } from '../config/media';
+
+interface Props {
+  bg: Backdrop;
+  /** Anchos del encuadre horizontal (se descartan los mayores que la imagen original). */
+  widths: number[];
+  /** Anchos del encuadre vertical. */
+  portraitWidths?: number[];
+  /** Calidad AVIF (la WebP va 10 puntos por encima). */
+  quality: number;
+  /** Imagen principal de la página (LCP): carga inmediata y prioridad alta. */
+  priority?: boolean;
+}
+const { bg, widths, portraitWidths = [480, 640, 828, 1080], quality, priority = false } = Astro.props;
+
+async function srcset(src: ImageMetadata, candidates: number[], format: 'avif' | 'webp', q: number) {
+  const fit = candidates.filter((w) => w <= src.width);
+  const ws = fit.length ? fit : [src.width];
+  const images = await Promise.all(ws.map((width) => getImage({ src, width, format, quality: q })));
+  return images.map((img, i) => `${img.src} ${ws[i]}w`).join(', ');
+}
+
+const [landAvif, landWebp, portAvif, portWebp] = await Promise.all([
+  srcset(bg.src, widths, 'avif', quality),
+  srcset(bg.src, widths, 'webp', quality + 10),
+  bg.portrait ? srcset(bg.portrait, portraitWidths, 'avif', quality) : undefined,
+  bg.portrait ? srcset(bg.portrait, portraitWidths, 'webp', quality + 10) : undefined,
+]);
+const fallback = await getImage({ src: bg.src, width: Math.min(1440, bg.src.width), format: 'webp', quality: quality + 10 });
+const portrait = '(orientation: portrait)';
+---
+
+<picture>
+  {portAvif && <source media={portrait} type="image/avif" srcset={portAvif} sizes="100vw" />}
+  {portWebp && <source media={portrait} type="image/webp" srcset={portWebp} sizes="100vw" />}
+  <source type="image/avif" srcset={landAvif} sizes="100vw" />
+  <source type="image/webp" srcset={landWebp} sizes="100vw" />
+  <img
+    src={fallback.src}
+    width={fallback.attributes.width}
+    height={fallback.attributes.height}
+    alt={bg.alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+    style={bg.position ? `object-position: ${bg.position}` : undefined}
+  />
+</picture>

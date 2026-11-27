@@ -6,16 +6,21 @@
  * (Stripe revisa la coherencia entre estos datos, el aviso legal y tu cuenta).
  */
 import type { ImageMetadata } from 'astro';
-import lofotenImg from '../assets/photos/lofoten.jpg';
-import toscanaImg from '../assets/photos/toscana.jpg';
-import cicladasImg from '../assets/photos/cicladas.jpg';
-import dueroImg from '../assets/photos/duero.jpg';
-import andaluciaImg from '../assets/photos/andalucia.jpg';
-import provenzaImg from '../assets/photos/provenza.jpg';
-import australiaImg from '../assets/photos/australia.jpg';
-import japonImg from '../assets/photos/japon.jpg';
-import suizaImg from '../assets/photos/suiza.jpg';
-import islandiaImg from '../assets/photos/islandia.jpg';
+import cardAlpes from '../assets/photos/cards/alpes-suizos.jpg';
+import cardAmigos from '../assets/photos/cards/amigos.jpg';
+import cardAndalucia from '../assets/photos/cards/andalucia.jpg';
+import cardAustralia from '../assets/photos/cards/australia.jpg';
+import cardCicladas from '../assets/photos/cards/cicladas.jpg';
+import cardFamilia from '../assets/photos/cards/familia.jpg';
+import cardIslandia from '../assets/photos/cards/islandia.jpg';
+import cardJapon from '../assets/photos/cards/japon.jpg';
+import cardLofoten from '../assets/photos/cards/lofoten.jpg';
+import cardLunaDeMiel from '../assets/photos/cards/luna-de-miel.jpg';
+import cardPareja from '../assets/photos/cards/pareja.jpg';
+import cardPortugal from '../assets/photos/cards/portugal.jpg';
+import cardProvenza from '../assets/photos/cards/provenza.jpg';
+import cardSolo from '../assets/photos/cards/solo.jpg';
+import cardToscana from '../assets/photos/cards/toscana.jpg';
 import carreteraImg from '../assets/photos/alquiler-carretera.jpg';
 import marImg from '../assets/photos/alquiler-mar.jpg';
 
@@ -114,6 +119,9 @@ export interface Experience {
   imageAlt: string;
   /** Encuadre de la foto en la tarjeta (valor CSS object-position). */
   imagePosition?: string;
+  /** Vídeo corto de la tarjeta (public/video/cards/<video>.mp4, generado con IA); su primer
+   *  fotograma es `image`. Ver README → «Vídeos de las tarjetas». */
+  video?: string;
   whatsappText: string;
 }
 
@@ -132,9 +140,9 @@ export const experiences: Experience[] = [
     region: 'España',
     duration: '7 días',
     highlight: 'Patios en flor, la Mezquita de Córdoba y la Alhambra al atardecer, con tren de alta velocidad entre ciudades.',
-    image: andaluciaImg,
-    imageAlt: 'La Alhambra de Granada al atardecer, con las cumbres nevadas de Sierra Nevada al fondo',
-    imagePosition: '50% 45%',
+    image: cardAndalucia,
+    imageAlt: 'Una pareja abrazada contempla la Alhambra al atardecer desde un mirador de Granada',
+    video: 'andalucia',
   }),
   experience({
     id: 'provenza',
@@ -143,9 +151,9 @@ export const experiences: Experience[] = [
     region: 'Francia',
     duration: '8 días',
     highlight: 'Pueblos de piedra colgados de las colinas, campos de lavanda en julio y el Mediterráneo de Niza a Èze.',
-    image: provenzaImg,
-    imageAlt: 'El pueblo de Gordes, con sus casas de piedra escalonadas sobre la colina, en la Provenza',
-    imagePosition: '50% 55%',
+    image: cardProvenza,
+    imageAlt: 'Una pareja cogida de la mano en un campo de lavanda en flor de la Provenza, al atardecer',
+    video: 'provenza',
   }),
   experience({
     id: 'portugal',
@@ -154,9 +162,9 @@ export const experiences: Experience[] = [
     region: 'Portugal',
     duration: '8 días',
     highlight: 'Tranvías y miradores en Lisboa, la Ribeira de Oporto y un valle de viñedos en terrazas, Patrimonio de la Humanidad.',
-    image: dueroImg,
-    imageAlt: 'Viñedos en terrazas sobre el río Duero y el pueblo de Pinhão, en el norte de Portugal',
-    imagePosition: '55% 50%',
+    image: cardPortugal,
+    imageAlt: 'Una pareja en una barca de madera navega por el Duero entre viñedos en terrazas, al atardecer',
+    video: 'portugal',
   }),
   experience({
     id: 'toscana',
@@ -165,9 +173,9 @@ export const experiences: Experience[] = [
     region: 'Italia',
     duration: '7 días',
     highlight: 'Colinas de cipreses, pueblos medievales y cenas largas en un agriturismo.',
-    image: toscanaImg,
-    imageAlt: "Hilera de cipreses junto a un campo arado con luz dorada de tarde en la Val d'Orcia, Toscana",
-    imagePosition: '30% 50%',
+    image: cardToscana,
+    imageAlt: 'Una pareja con sus bicicletas en un camino de tierra entre cipreses en la Val d’Orcia, Toscana',
+    video: 'toscana',
   }),
   experience({
     id: 'cicladas',
@@ -176,9 +184,9 @@ export const experiences: Experience[] = [
     region: 'Grecia',
     duration: '9 días',
     highlight: 'Tres islas unidas en ferri, con calas tranquilas y pueblos encalados al borde del acantilado.',
-    image: cicladasImg,
-    imageAlt: 'Casas blancas de la Chora de Folegandros asomadas a un acantilado sobre el mar Egeo',
-    imagePosition: '35% 50%',
+    image: cardCicladas,
+    imageAlt: 'Una pareja en la proa de un ferri se acerca a un pueblo encalado sobre un acantilado de las Cícladas',
+    video: 'cicladas',
   }),
   experience({
     id: 'alpes-suizos',
@@ -187,9 +195,9 @@ export const experiences: Experience[] = [
     region: 'Suiza',
     duration: '6 días',
     highlight: 'Del valle de Lauterbrunnen a los glaciares, por algunas de las vías más bonitas de Europa.',
-    image: suizaImg,
-    imageAlt: 'Chalet de madera sobre un prado verde frente a las cumbres nevadas del valle de Lauterbrunnen, Suiza',
-    imagePosition: '45% 60%',
+    image: cardAlpes,
+    imageAlt: 'Una pareja toma café en un tren panorámico frente a las cumbres nevadas y un glaciar de los Alpes suizos',
+    video: 'alpes-suizos',
   }),
   experience({
     id: 'lofoten',
@@ -198,9 +206,9 @@ export const experiences: Experience[] = [
     region: 'Noruega',
     duration: '7 días',
     highlight: 'Pueblos de pescadores entre picos que caen al mar, con luz casi infinita en verano.',
-    image: lofotenImg,
-    imageAlt: 'Casas rojas y blancas de Reine junto al agua, bajo picos iluminados por el atardecer en las islas Lofoten',
-    imagePosition: '40% 60%',
+    image: cardLofoten,
+    imageAlt: 'Una pareja envuelta en una manta junto a una cabaña roja de pescadores, frente a un pico que se refleja en el fiordo de las Lofoten',
+    video: 'lofoten',
   }),
   experience({
     id: 'islandia',
@@ -209,9 +217,9 @@ export const experiences: Experience[] = [
     region: 'Islandia',
     duration: '8 días',
     highlight: 'Cascadas, playas de arena negra e icebergs a la deriva en Jökulsárlón.',
-    image: islandiaImg,
-    imageAlt: 'Icebergs azulados flotando en la laguna glaciar de Jökulsárlón bajo un cielo nublado, Islandia',
-    imagePosition: '50% 70%',
+    image: cardIslandia,
+    imageAlt: 'Una pareja en una pequeña barca navega entre icebergs azules en la laguna glaciar de Jökulsárlón, en Islandia',
+    video: 'islandia',
   }),
 
   /* --- Más allá de Europa --- */
@@ -222,9 +230,9 @@ export const experiences: Experience[] = [
     region: 'Australia',
     duration: '15 días',
     highlight: 'La bahía de Sídney, un día en el arrecife de coral y el amanecer en el desierto rojo, con los vuelos internos ya resueltos.',
-    image: australiaImg,
-    imageAlt: 'La Ópera de Sídney y el puente de la bahía vistos desde el agua en un día soleado',
-    imagePosition: '40% 40%',
+    image: cardAustralia,
+    imageAlt: 'Una pareja asomada a la proa de un barco contempla el arrecife de coral bajo el agua turquesa de la Gran Barrera',
+    video: 'australia',
   }),
   experience({
     id: 'japon',
@@ -233,9 +241,9 @@ export const experiences: Experience[] = [
     region: 'Asia · Japón',
     duration: '12 días',
     highlight: 'Del neón de Tokio a las calles de madera de Kioto, con una noche en un ryokan junto a las aguas termales de Hakone.',
-    image: japonImg,
-    imageAlt: 'Calle empedrada de Yasaka-dori con casas de madera y farolillos, y la pagoda de Yasaka al fondo, en Kioto',
-    imagePosition: '50% 30%',
+    image: cardJapon,
+    imageAlt: 'Una pareja en yukata toma té en la galería de un ryokan de Hakone, frente a arces rojos y montañas con niebla',
+    video: 'japon',
   }),
 ];
 
@@ -339,6 +347,8 @@ export interface TravelerType {
   image: ImageMetadata;
   imageAlt: string;
   imagePosition?: string;
+  /** Vídeo corto de la tarjeta (public/video/cards/<video>.mp4, generado con IA). */
+  video?: string;
   whatsappText: string;
 }
 
@@ -352,45 +362,45 @@ export const travelerTypes: TravelerType[] = [
     id: 'pareja',
     label: 'En pareja',
     line: 'Hoteles con encanto, cenas sin prisa y rutas a vuestro ritmo.',
-    image: provenzaImg,
-    imageAlt: 'Pueblo de piedra de Gordes sobre una colina de la Provenza, al atardecer',
-    imagePosition: '55% 50%',
+    image: cardPareja,
+    imageAlt: 'Una pareja cena a la luz de las velas en el patio de un hotel con encanto, mientras él sirve el vino',
+    video: 'pareja',
     whatsappText: travelerMessage('viajamos en pareja'),
   },
   {
     id: 'luna-de-miel',
     label: 'Luna de miel',
     line: 'Islas, detalles sorpresa y un viaje que se recuerda siempre.',
-    image: cicladasImg,
-    imageAlt: 'Casas blancas sobre el acantilado de una isla de las Cícladas, frente al mar Egeo',
-    imagePosition: '30% 50%',
+    image: cardLunaDeMiel,
+    imageAlt: 'Una pareja de recién casados brinda en una terraza sobre el mar, junto a una mesa con flores blancas',
+    video: 'luna-de-miel',
     whatsappText: travelerMessage('vamos de luna de miel'),
   },
   {
     id: 'familia',
     label: 'En familia',
     line: 'Trayectos cortos, alojamientos amplios y planes para todas las edades.',
-    image: suizaImg,
-    imageAlt: 'Chalet de madera en un prado verde de los Alpes suizos, con montañas nevadas al fondo',
-    imagePosition: '35% 60%',
+    image: cardFamilia,
+    imageAlt: 'Una familia con dos niños hace un pícnic en un prado junto a un lago, mientras el padre señala el paisaje',
+    video: 'familia',
     whatsappText: travelerMessage('viajamos en familia'),
   },
   {
     id: 'amigos',
     label: 'Con amigos',
     line: 'Casas para el grupo, catas, barcos y reservas para todos.',
-    image: dueroImg,
-    imageAlt: 'Viñedos en terrazas sobre el río Duero, en el norte de Portugal',
-    imagePosition: '60% 50%',
+    image: cardAmigos,
+    imageAlt: 'Un grupo de amigos brinda y ríe alrededor de una mesa con aperitivos en un patio de piedra al atardecer',
+    video: 'amigos',
     whatsappText: travelerMessage('viajamos con amigos'),
   },
   {
     id: 'solo',
     label: 'Por tu cuenta',
     line: 'Rutas seguras, buena conexión y un asesor siempre a un mensaje.',
-    image: islandiaImg,
-    imageAlt: 'Icebergs azules flotando en la laguna glaciar de Jökulsárlón, en Islandia',
-    imagePosition: '55% 50%',
+    image: cardSolo,
+    imageAlt: 'Una mujer que viaja sola sonríe al mirar el móvil en la terraza de un café de Lisboa, con un tranvía amarillo al fondo',
+    video: 'solo',
     whatsappText: `Hola, viajo por mi cuenta y quiero organizar un viaje a medida con ${site.name}. Te cuento lo que tengo en mente:`,
   },
 ];

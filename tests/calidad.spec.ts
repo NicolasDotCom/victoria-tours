@@ -11,8 +11,9 @@ test.describe('Rendimiento y arquitectura', () => {
     const inlineBytes = await page
       .locator('script:not([type="application/ld+json"])')
       .evaluateAll((els) => els.reduce((n, s) => n + (s.textContent ?? '').length, 0));
-    // Cookies + menú + cabecera sobre el hero + carga diferida de vídeos: ~2,5 KB en total.
-    expect(inlineBytes).toBeLessThan(3500);
+    // Cookies + menú + cabecera sobre el hero + vídeos de fondo y de tarjetas: ~4,7 KB sin
+    // comprimir (~1,7 KB con gzip).
+    expect(inlineBytes).toBeLessThan(5000);
   });
 
   test('sin hojas de estilo bloqueantes ni peticiones a terceros', async ({ page }) => {
@@ -90,6 +91,37 @@ test.describe('Semántica y accesibilidad', () => {
     await expect(first.locator('.faq-answer')).toBeVisible();
     await first.locator('summary').click();
     await expect(first).not.toHaveAttribute('open', '');
+  });
+});
+
+test.describe('Vídeos de las tarjetas', () => {
+  test('cada tarjeta lleva su vídeo diferido y la marca de IA', async ({ page }) => {
+    await page.goto('/');
+    const videos = page.locator('#como-viajas video[data-card-video], #destinos video[data-card-video]');
+    await expect(videos).toHaveCount(15); // 5 tipos de viajero + 10 destinos
+    for (const v of await videos.all()) {
+      await expect(v).toHaveAttribute('preload', 'none');
+      await expect(v).toHaveAttribute('aria-hidden', 'true');
+      expect(await v.getAttribute('src')).toBeNull(); // nada se descarga al cargar la página
+      expect(await v.getAttribute('data-av1')).toMatch(/^\/video\/cards\/[\w-]+\.av1\.mp4$/);
+    }
+    await expect(page.locator('#como-viajas .ai-chip, #destinos .ai-chip')).toHaveCount(15);
+    for (const section of ['#como-viajas', '#destinos']) {
+      await expect(page.locator(section)).toContainText('generados con IA');
+    }
+  });
+
+  test('en ordenador, la tarjeta se anima al pasar el ratón y se detiene al salir', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'Solo con ratón');
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Aceptar todas' }).click();
+    const card = page.locator('#destinos article[data-experience="lofoten"]');
+    const video = card.locator('video[data-card-video]');
+    await card.scrollIntoViewIfNeeded();
+    await card.hover();
+    await expect(video).toHaveClass(/is-playing/);
+    await page.mouse.move(0, 0);
+    await expect(video).not.toHaveClass(/is-playing/);
   });
 });
 

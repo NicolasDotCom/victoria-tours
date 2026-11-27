@@ -3,6 +3,7 @@
 // encima; debajo, la frase gancho y el CTA (único enlace, con nombre accesible único).
 import { Picture } from 'astro:assets';
 import { getWhatsAppUrl, type Experience } from '../config/site';
+import CardVideo from './CardVideo.astro';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -35,6 +36,7 @@ const sizes = wide
       decoding="async"
       style={exp.imagePosition ? `object-position: ${exp.imagePosition}` : undefined}
     />
+    {exp.video && <CardVideo base={exp.video} />}
     <span class="dest-tag">{exp.duration}</span>
     <div class="dest-overlay">
       <p class="dest-region">{exp.region}<span class="sr-only">, {exp.duration}</span></p>

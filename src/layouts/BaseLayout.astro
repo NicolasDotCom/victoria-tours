@@ -1,7 +1,7 @@
 ---
 // Layout base: <head> con SEO, fuentes autoalojadas precargadas, Open Graph y datos estructurados.
-// Único JS del sitio (inline, ~2,5 KB): aviso de cookies, cierre del menú móvil, cabecera
-// transparente sobre el hero y carga diferida de los vídeos de fondo.
+// Único JS del sitio (inline, ~4,7 KB; 1,7 KB con gzip): aviso de cookies, cierre del menú móvil, cabecera
+// transparente sobre el hero, carga diferida de los vídeos de fondo y vídeos de las tarjetas.
 import '../styles/global.css';
 import { Font, getImage } from 'astro:assets';
 import BrandSprite from '../components/BrandSprite.astro';
@@ -160,22 +160,46 @@ const jsonLd = {
         // Cabecera transparente mientras el hero está debajo
         var h = d.querySelector('[data-header]'), hero = d.querySelector('[data-hero]');
         if (h && hero) new IntersectionObserver(function (e) { h.classList.toggle('is-over', e[0].isIntersecting); }, { rootMargin: '-90px 0px 0px 0px' }).observe(hero);
-        // Vídeos de fondo: después de la carga, sin «reducir movimiento» ni ahorro de datos
-        var vids = d.querySelectorAll('video[data-ambient]'), cn = navigator.connection;
-        if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches || (cn && cn.saveData)) return;
+        // Vídeos: nunca con «reducir movimiento» ni con ahorro de datos
+        var cn = navigator.connection;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || (cn && cn.saveData)) return;
+        var av1 = d.createElement('video').canPlayType('video/mp4; codecs="av01.0.08M.08"') == 'probably';
+        function play(v) {
+          var s = v.dataset;
+          if (!v.src) v.src = innerHeight > innerWidth && s.h264V ? (av1 ? s.av1V : s.h264V) : av1 ? s.av1 : s.h264;
+          return v.play();
+        }
+        // Fondos: después de la carga, mientras están a la vista
         var io = new IntersectionObserver(function (es) {
           es.forEach(function (e) {
-            var v = e.target, s = v.dataset;
+            var v = e.target;
             if (!e.isIntersecting) return v.pause();
-            if (!v.src) {
-              var av1 = v.canPlayType('video/mp4; codecs="av01.0.08M.08"') == 'probably', p = innerHeight > innerWidth && s.h264V;
-              v.src = p ? (av1 ? s.av1V : s.h264V) : av1 ? s.av1 : s.h264;
-              v.addEventListener('playing', function () { v.classList.add('is-playing'); var btn = d.querySelector('[aria-controls="' + v.id + '"]'); if (btn) btn.hidden = false; }, { once: true });
-            }
-            if (!s.paused) v.play().catch(function () {});
+            if (!v.src) v.addEventListener('playing', function () { v.classList.add('is-playing'); var btn = d.querySelector('[aria-controls="' + v.id + '"]'); if (btn) btn.hidden = false; }, { once: true });
+            if (!v.dataset.paused) play(v).catch(function () {});
           });
         }, { rootMargin: '200px 0px' });
-        addEventListener('load', function () { vids.forEach(function (v) { io.observe(v); }); });
+        // Tarjetas: con ratón, mientras está encima o con el foco; en táctil, una vez al quedar a la vista
+        function on(v) { v.dataset.on = 1; play(v).then(function () { v.dataset.on ? v.classList.add('is-playing') : v.pause(); }, function () {}); }
+        function off(v) { delete v.dataset.on; v.pause(); v.classList.remove('is-playing'); if (v.src) v.currentTime = 0; }
+        var cards = d.querySelectorAll('video[data-card-video]'), co;
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) cards.forEach(function (v) {
+          var c = v.closest('a, article');
+          c.addEventListener('pointerenter', function () { on(v); });
+          c.addEventListener('pointerleave', function () { off(v); });
+          c.addEventListener('focusin', function () { on(v); });
+          c.addEventListener('focusout', function () { off(v); });
+        });
+        else co = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var v = e.target;
+            if (e.intersectionRatio >= 0.75) { if (!v.dataset.seen) { v.dataset.seen = 1; on(v); } }
+            else if (e.intersectionRatio < 0.1) { off(v); delete v.dataset.seen; }
+          });
+        }, { threshold: [0, 0.1, 0.75] });
+        addEventListener('load', function () {
+          d.querySelectorAll('video[data-ambient]').forEach(function (v) { io.observe(v); });
+          if (co) cards.forEach(function (v) { v.loop = false; v.addEventListener('ended', function () { off(v); }); co.observe(v); });
+        });
       })();
     </script>
   </body>

@@ -563,6 +563,8 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: rgb(244 239 230 / 0.85);
+    /* Legible también sobre zonas claras del vídeo (arena, roca, cielo): el aviso de IA es obligatorio. */
+    text-shadow: 0 1px 3px rgb(8 8 10 / 0.7);
   }
 
   /* En móvil solo queda el aviso de IA (en una línea) y el botón de pausa. */
@@ -768,9 +770,45 @@
     color: var(--color-bronze);
   }
 
+  /* Vídeo de la tarjeta: encima de su imagen fija (que es su primer fotograma); aparece al reproducirse. */
+  .card-video {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition:
+      opacity 600ms ease-out,
+      transform 1s var(--ease-out-quint);
+  }
+
+  .card-video.is-playing {
+    opacity: 1;
+  }
+
+  /* Marca de contenido generado con IA (Reglamento (UE) 2024/1689, art. 50). */
+  .ai-chip {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 1;
+    padding: 0.2rem 0.45rem;
+    border-radius: 2px;
+    background-color: rgb(8 8 10 / 0.5);
+    color: var(--color-paper);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    pointer-events: none;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .traveler:hover .traveler-media img,
-    .dest-card:hover .dest-media img {
+    .traveler:hover .card-video,
+    .dest-card:hover .dest-media img,
+    .dest-card:hover .card-video {
       transform: scale(1.05);
     }
 
@@ -1035,6 +1073,16 @@
     position: absolute;
     inset: 0;
     z-index: -1;
+  }
+
+  /* Velo arriba: el pie («Alpes italianos») y el aviso de IA se leen sobre cualquier vídeo. */
+  .rental-media::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 6rem;
+    background: linear-gradient(rgb(8 8 10 / 0.55), rgb(8 8 10 / 0));
+    pointer-events: none;
   }
 
   .rental-panel-copy {
@@ -1644,7 +1692,10 @@
 /* ================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-bg img {
+  /* El vídeo lleva el mismo zoom que la foto (ambos están desde el principio): al aparecer
+     encima coinciden en tamaño y el paso de la imagen fija al vídeo no da un salto. */
+  .hero-bg img,
+  .hero-bg .ambient-video {
     animation: hero-zoom 24s cubic-bezier(0.2, 0.6, 0.3, 1) both;
   }
 
@@ -1682,6 +1733,7 @@
     @media (min-width: 40rem) {
       .dest-media img,
       .traveler-media img,
+      .card-video,
       .rental-media img {
         animation: settle linear both;
         animation-timeline: view();
@@ -1752,7 +1804,9 @@
   }
 
   .traveler:hover .traveler-media img,
-  .dest-card:hover .dest-media img {
+  .traveler:hover .card-video,
+  .dest-card:hover .dest-media img,
+  .dest-card:hover .card-video {
     transform: none;
   }
 }

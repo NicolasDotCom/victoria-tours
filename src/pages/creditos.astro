@@ -1,6 +1,9 @@
 ---
+import { videos } from '../config/media';
 import { photoCredits } from '../config/photos';
 import LegalLayout from '../layouts/LegalLayout.astro';
+
+const hasAiVideos = Object.values(videos).some((video) => video?.ai);
 ---
 
 <LegalLayout
@@ -40,4 +43,14 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <p class="small text-ink-2">
     Las imágenes se han redimensionado y recortado para su publicación web. Fuente: Wikimedia Commons.
   </p>
+  {
+    hasAiVideos && (
+      <p class="small text-ink-2">
+        Los vídeos de fondo y las imágenes y vídeos de las tarjetas de la portada están generados
+        con inteligencia artificial (Higgsfield) a partir de indicaciones escritas. Recrean lugares
+        reales con fines ilustrativos: las personas que aparecen no existen y no muestran
+        alojamientos ni servicios concretos.
+      </p>
+    )
+  }
 </LegalLayout>
