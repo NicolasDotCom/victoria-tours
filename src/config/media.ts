@@ -45,7 +45,7 @@ export type VideoSlot = 'hero' | 'band' | 'road' | 'sea' | 'closing';
 // sin salto. Los verticales son clips propios, con el sujeto arriba (en el móvil el texto tapa
 // la mitad de abajo).
 export const videos: Record<VideoSlot, AmbientVideo | null> = {
-  // Montaje de tres planos: Amalfi, Kioto y las islas Whitsunday (Europa, Asia y Australia).
+  // Montaje de tres planos: Amalfi, París (en barca por el Sena) y las islas Whitsunday.
   hero: {
     base: 'hero',
     portrait: true,
@@ -54,7 +54,7 @@ export const videos: Record<VideoSlot, AmbientVideo | null> = {
       srcPortrait: heroPosterV,
       alt: 'Una pareja abrazada contempla el mar al amanecer desde una terraza privada sobre la costa, junto a una mesa con el desayuno servido',
     },
-    caption: 'Amalfi · Kioto · Islas Whitsunday',
+    caption: 'Amalfi · París · Islas Whitsunday',
     ai: true,
   },
   band: {

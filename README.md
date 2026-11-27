@@ -88,7 +88,7 @@ animación con Kling 4.0), con versión vertical propia donde el hueco ocupa la 
 
 | Hueco | Qué se ve | Peso (AV1, escritorio / móvil) |
 | --- | --- | --- |
-| Cabecera | Montaje de 14 s: Amalfi, Kioto e islas Whitsunday (Europa, Asia y Australia) | 1,49 MB / 0,73 MB |
+| Cabecera | Montaje de 14 s: Amalfi, París (en barca por el Sena) e islas Whitsunday | ~1,5 MB / ~0,8 MB |
 | Banda | Cena entre cipreses en la Toscana (bucle sin salto) | 0,42 MB / 0,20 MB |
 | Alquiler por carretera | Descapotable en un puerto de los Alpes italianos | 0,60 MB |
 | Alquiler por mar | Velero fondeado en una cala de Croacia (bucle sin salto) | 0,52 MB |
