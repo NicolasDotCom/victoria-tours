@@ -4,26 +4,23 @@
 // Encuadre horizontal 16:9 en escritorio y vertical 9:16 en móviles en vertical.
 import { getImage } from 'astro:assets';
 import heroImg from '../assets/photos/lofoten.jpg';
-import { videos } from '../config/media';
+import { backdrop } from '../config/media';
 import { getWhatsAppUrl, whatsappMessages } from '../config/site';
 import AmbientVideo from './AmbientVideo.astro';
 import Icon from './Icon.astro';
 import VideoControls from './VideoControls.astro';
 
 const whatsappHref = getWhatsAppUrl(whatsappMessages.hero);
-// Si hay vídeo con póster, el póster sustituye a la foto (mismo encuadre que el primer fotograma).
-const poster = videos.hero?.poster;
-const imageSrc = poster ?? heroImg;
-const imageAlt = poster
-  ? videos.hero!.posterAlt!
-  : 'Casas de pescadores junto a la bahía de Reine, en las islas Lofoten, bajo montañas al atardecer';
+const bg = backdrop(
+  'hero',
+  heroImg,
+  'Casas de pescadores junto a la bahía de Reine, en las islas Lofoten, bajo montañas al atardecer',
+);
 
-type Format = 'avif' | 'webp';
-
-async function set(format: Format, widths: number[], ratio: number, quality: number) {
+async function set(format: 'avif' | 'webp', widths: number[], ratio: number, quality: number) {
   const images = await Promise.all(
-    widths.map((w) =>
-      getImage({ src: imageSrc, width: w, height: Math.round(w * ratio), fit: 'cover', format, quality }),
+    widths.map((width) =>
+      getImage({ src: bg.src, width, height: Math.round(width * ratio), fit: 'cover', format, quality }),
     ),
   );
   return images.map((img, i) => `${img.src} ${widths[i]}w`).join(', ');
@@ -37,7 +34,7 @@ const [landAvif, landWebp, portAvif, portWebp] = await Promise.all([
   set('avif', PORT, 16 / 9, 36),
   set('webp', PORT, 16 / 9, 45),
 ]);
-const fallback = await getImage({ src: imageSrc, width: 1440, height: 810, fit: 'cover', format: 'webp', quality: 55 });
+const fallback = await getImage({ src: bg.src, width: 1440, height: 810, fit: 'cover', format: 'webp', quality: 55 });
 const portrait = '(orientation: portrait) and (max-width: 63.99rem)';
 ---
 
@@ -52,13 +49,13 @@ const portrait = '(orientation: portrait) and (max-width: 63.99rem)';
         src={fallback.src}
         width="1440"
         height="810"
-        alt={imageAlt}
+        alt={bg.alt}
         loading="eager"
         fetchpriority="high"
         decoding="async"
       />
     </picture>
-    <AmbientVideo slot="hero" id="video-hero" />
+    <AmbientVideo video="hero" id="video-hero" />
     <div class="hero-shade" aria-hidden="true"></div>
   </div>
 
@@ -86,5 +83,5 @@ const portrait = '(orientation: portrait) and (max-width: 63.99rem)';
     </div>
   </div>
 
-  <VideoControls slot="hero" target="video-hero" photoCaption="Reine, islas Lofoten · Noruega" class="hero-foot wrap" />
+  <VideoControls video="hero" target="video-hero" photoCaption="Reine, islas Lofoten · Noruega" class="hero-foot wrap" />
 </section>

@@ -93,6 +93,36 @@ test.describe('Semántica y accesibilidad', () => {
   });
 });
 
+test.describe('SEO', () => {
+  const SITE = 'https://victoriatours.travel';
+
+  test('robots.txt anuncia el sitemap del dominio público', async ({ request }) => {
+    expect(await (await request.get('/robots.txt')).text()).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+  });
+
+  test('las URL canónicas son limpias (sin .html), del dominio público y coinciden con el sitemap', async ({ page, request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(listed).toHaveLength(PAGES.length);
+
+    for (const path of PAGES) {
+      await page.goto(path);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      expect(canonical, path).not.toMatch(/\.html$/);
+      expect(new URL(canonical!).origin, path).toBe(SITE);
+      expect(new URL(canonical!).pathname, path).toBe(path);
+      expect(listed, path).toContain(canonical);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical!);
+    }
+  });
+
+  test('la página 404 no se indexa ni declara URL canónica', async ({ page }) => {
+    await page.goto('/404');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  });
+});
+
 test.describe('Marca y cabecera', () => {
   test('el logotipo es vectorial, accesible y sale del sprite', async ({ page }) => {
     await page.goto('/');

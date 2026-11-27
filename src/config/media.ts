@@ -9,7 +9,7 @@
  *
  * Para activar uno (después de `npm run video -- hero …`):
  *   import heroPoster from '../assets/video/hero-poster.jpg';
- *   hero: { base: 'hero', portrait: true, poster: heroPoster, posterAlt: '…', caption: 'Lisboa · Portugal', ai: true },
+ *   hero: { base: 'hero', portrait: true, poster: { src: heroPoster, alt: '…' }, caption: 'Lisboa · Portugal', ai: true },
  */
 import type { ImageMetadata } from 'astro';
 import heroPoster from '../assets/video/hero-poster.jpg';
@@ -19,11 +19,9 @@ export interface AmbientVideo {
    *  y, si portrait = true, <base>-v.mp4 y <base>-v.av1.mp4 (vertical, para móvil). */
   base: string;
   portrait: boolean;
-  /** Primer fotograma (src/assets/video/<base>-poster.jpg): sustituye a la foto del hueco para
-   *  que el paso de la imagen fija al vídeo no se note. */
-  poster?: ImageMetadata;
-  /** Texto alternativo del póster (obligatorio si hay póster). */
-  posterAlt?: string;
+  /** Primer fotograma (src/assets/video/<base>-poster.jpg) y su texto alternativo: sustituye a la
+   *  foto del hueco para que el paso de la imagen fija al vídeo no se note. */
+  poster?: { src: ImageMetadata; alt: string };
   /** Lugar que se ve (se muestra como pie discreto). */
   caption?: string;
   /** Generado con IA: obliga a mostrar el aviso «Imágenes generadas con IA»
@@ -38,8 +36,10 @@ export const videos: Record<VideoSlot, AmbientVideo | null> = {
   hero: {
     base: 'hero',
     portrait: true,
-    poster: heroPoster,
-    posterAlt: 'Una pareja de espaldas contempla el Mediterráneo desde una terraza con buganvillas en la costa de Amalfi, al atardecer',
+    poster: {
+      src: heroPoster,
+      alt: 'Una pareja de espaldas contempla el Mediterráneo desde una terraza con buganvillas en la costa de Amalfi, al atardecer',
+    },
     caption: 'Costa de Amalfi · Italia',
     ai: true,
   },
@@ -48,3 +48,16 @@ export const videos: Record<VideoSlot, AmbientVideo | null> = {
   sea: null,
   closing: null,
 };
+
+export interface Backdrop {
+  src: ImageMetadata;
+  alt: string;
+  /** Encuadre (object-position). Solo para la foto: el póster ya viene encuadrado. */
+  position?: string;
+}
+
+/** Imagen fija de un hueco: el póster de su vídeo, si lo tiene, o la foto de respaldo. */
+export function backdrop(slot: VideoSlot, image: ImageMetadata, alt: string, position?: string): Backdrop {
+  const poster = videos[slot]?.poster;
+  return poster ? { src: poster.src, alt: poster.alt } : { src: image, alt, position };
+}

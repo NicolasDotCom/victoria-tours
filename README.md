@@ -25,6 +25,7 @@ npm install
 npm run dev        # desarrollo en http://localhost:4321
 npm run build      # genera dist/
 npm run preview    # sirve dist/
+npm run check      # comprobación de tipos (TypeScript y componentes .astro)
 npm test           # build + preview + Playwright (escritorio 1440×900 y móvil 390×844)
 npm run video -- hero clip1.mp4 clip2.mp4 --vertical   # prepara un vídeo de fondo (ver «Vídeos»)
 ```
@@ -35,6 +36,7 @@ Las pruebas usan el Chrome instalado en el sistema (`channel: 'chrome'`) y el pu
 
 | Qué | Archivo |
 | --- | --- |
+| Dominio (canónicas, sitemap, Open Graph y datos estructurados lo toman de aquí) | `astro.config.mjs` → `site` |
 | WhatsApp, correo, teléfono, horario, datos fiscales y legales | `src/config/site.ts` → `site` |
 | Mensajes prellenados de WhatsApp por botón | `src/config/site.ts` → `whatsappMessages` |
 | Catálogo de 10 experiencias (8 en Europa y 2 fuera de Europa, en tarjetas panorámicas) | `src/config/site.ts` → `experiences` (`group`) |
@@ -73,7 +75,7 @@ Cada vídeo se descarga después de la página, se pausa fuera de pantalla, tien
 (WCAG 2.2.2) y no se carga con «reducir movimiento» ni con ahorro de datos. Si el vídeo está
 generado con IA, pon `ai: true`: la web muestra «Imágenes generadas con IA» junto al botón,
 como exige el Reglamento europeo de IA (art. 50) para imágenes que imitan lugares reales.
-Cloudflare Pages admite archivos de hasta 25 MB; un fondo de 20 s ocupa unos 2–5 MB.
+Un fondo de 20 s ocupa unos 2–5 MB.
 
 Vídeos actuales: la cabecera (costa de Amalfi, generado con IA en Higgsfield, Kling 3.0 Pro;
 bucle de 4 s, 0,4 MB en AV1). Los demás huecos muestran todavía la foto.
@@ -100,10 +102,10 @@ El favicon (corona, «V» y estela sobre fondo oscuro) y el icono de iOS están 
 
 ## ⚠️ Antes de publicar
 
-1. Busca `⚠️ RELLENAR` en `src/config/site.ts` y `astro.config.mjs` y sustituye: **dominio** (ahora
-   `victoriatours.com` provisional, en los dos archivos), número de WhatsApp, teléfono,
-   correo, razón social, NIF/CIF, domicilio, datos registrales, **código de agencia de viajes**
-   y **garantía de insolvencia** (ambos obligatorios en España para vender viajes combinados).
+1. Busca `⚠️ RELLENAR` en `src/config/site.ts` y sustituye: número de WhatsApp, teléfono,
+   correo (ahora `hola@victoriatours.travel`: comprueba que el buzón existe), razón social,
+   NIF/CIF, domicilio, datos registrales, **código de agencia de viajes** y **garantía de
+   insolvencia** (ambos obligatorios en España para vender viajes combinados).
 2. Revisa las ventajas de `rentalPerks` (seguro, recogida, fianza), la tabla de cancelación de
    alquileres en `src/pages/politica-de-reembolsos.astro` y, cada temporada, las rutas aéreas de
    `latamTrips` (las aerolíneas cambian frecuencias).
@@ -120,19 +122,21 @@ El favicon (corona, «V» y estela sobre fondo oscuro) y el icono de iOS están 
 7. Las fotos de «¿Con quién viajas?» son paisajes provisionales: lo ideal son fotos con personas
    (parejas, familias, amigos) que transmitan cada tipo de viaje.
 
-## Despliegue en Cloudflare Pages
+## Despliegue (Coolify en una VPS de Oracle)
 
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-- **Variable de entorno:** `NODE_VERSION = 24`
+La web está publicada en **https://victoriatours.travel**. Coolify construye el proyecto con
+`npm run build` y sirve la carpeta `dist/` (sitio estático) con nginx.
 
-`public/_headers` añade cabeceras de seguridad, caché inmutable de un año para `/_astro/*` y de
-una semana para `/video/*`.
-Las URLs no llevan barra final (`/aviso-legal`), así que no hay redirecciones.
+- **Dominio:** se define en `astro.config.mjs` → `site`. Las canónicas, el sitemap, `robots.txt`,
+  Open Graph y los datos estructurados lo toman de ahí. Si algún día cambia, cámbialo allí y en
+  el dominio de la aplicación en Coolify.
+- **Cabeceras y caché:** las cabeceras de seguridad, la caché inmutable de `/_astro/*` y la
+  redirección de `/pagina.html` a `/pagina` están en la configuración de nginx de Coolify, no en
+  este repositorio.
+- **URLs:** sin barra final (`/aviso-legal`). Las canónicas y el sitemap usan esas mismas URLs
+  limpias; una página nueva en `src/pages/` entra sola en el sitemap.
 
 ## Notas
 
-- `_version-anterior/` guarda la versión previa del proyecto (ignorada por git, no se despliega).
-  Puedes borrarla cuando quieras.
 - El aviso de cookies guarda la elección en `localStorage` (`vt-cookie-consent`) y emite el
   evento `vt:consent`. Si algún día añades analítica, cárgala solo cuando el valor sea `all`.

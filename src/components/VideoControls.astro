@@ -5,24 +5,25 @@
 import { videos, type VideoSlot } from '../config/media';
 
 interface Props {
-  slot: VideoSlot;
+  /** Hueco de config/media.ts. */
+  video: VideoSlot;
   /** id del <video> que controla. */
   target: string;
   /** Pie de la fotografía cuando no hay vídeo. */
   photoCaption?: string;
   class?: string;
 }
-const { slot, target, photoCaption, class: className = '' } = Astro.props;
-const video = videos[slot];
-const caption = video?.caption ?? photoCaption;
+const { video, target, photoCaption, class: className } = Astro.props;
+const clip = videos[video];
+const caption = clip?.caption ?? photoCaption;
 ---
 
 <div class:list={['media-foot', className]}>
   {caption && <p class="media-caption">{caption}</p>}
   {
-    video && (
+    clip && (
       <div class="flex items-center gap-3">
-        {video.ai && <p class="media-caption">Imágenes generadas con IA</p>}
+        {clip.ai && <p class="media-caption">Imágenes generadas con IA</p>}
         <button class="video-toggle" type="button" aria-controls={target} aria-pressed="false" data-video-toggle hidden>
           <span class="sr-only">Pausar el vídeo de fondo</span>
           <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

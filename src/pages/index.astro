@@ -1,19 +1,19 @@
 ---
+import toscanaImg from '../assets/photos/toscana.jpg';
 import ClosingCta from '../components/ClosingCta.astro';
 import DestinationsGrid from '../components/DestinationsGrid.astro';
 import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
-import Intro from '../components/Intro.astro';
-import TravelerTypes from '../components/TravelerTypes.astro';
-import VideoBand from '../components/VideoBand.astro';
-import toscanaImg from '../assets/photos/toscana.jpg';
 import HowItWorks from '../components/HowItWorks.astro';
+import Intro from '../components/Intro.astro';
 import LatamSection from '../components/LatamSection.astro';
 import Navbar from '../components/Navbar.astro';
 import Rentals from '../components/Rentals.astro';
 import Testimonials from '../components/Testimonials.astro';
+import TravelerTypes from '../components/TravelerTypes.astro';
 import TrustSection from '../components/TrustSection.astro';
+import VideoBand from '../components/VideoBand.astro';
 import { site } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -30,7 +30,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <TravelerTypes />
     <DestinationsGrid />
     <VideoBand
-      slot="band"
+      video="band"
       image={toscanaImg}
       imageAlt="Hilera de cipreses junto a un campo arado en la Toscana, con la luz dorada del atardecer"
       caption="Val d'Orcia, Toscana · Italia"

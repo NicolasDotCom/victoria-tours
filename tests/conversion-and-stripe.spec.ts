@@ -10,7 +10,7 @@ const LEGAL_ROUTES = [
 const WA_PATTERN = /^https:\/\/wa\.me\/\d{8,15}\?text=.+/;
 
 async function horizontalOverflow(page: Page) {
-  // Recorre la página para que se maqueten las secciones con content-visibility: auto.
+  // Recorre la página para que carguen las imágenes diferidas y corran las animaciones de scroll.
   await page.evaluate(async () => {
     for (let y = 0; y <= document.documentElement.scrollHeight; y += 500) {
       window.scrollTo({ top: y, behavior: 'instant' });

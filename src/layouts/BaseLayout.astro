@@ -1,6 +1,6 @@
 ---
 // Layout base: <head> con SEO, fuentes autoalojadas precargadas, Open Graph y datos estructurados.
-// Único JS del sitio (inline, ~2 KB): aviso de cookies, cierre del menú móvil, cabecera
+// Único JS del sitio (inline, ~2,5 KB): aviso de cookies, cierre del menú móvil, cabecera
 // transparente sobre el hero y carga diferida de los vídeos de fondo.
 import '../styles/global.css';
 import { Font, getImage } from 'astro:assets';
@@ -20,7 +20,9 @@ interface Props {
 }
 const { title, description, structuredData = false, noindex = false } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, site.domain).href;
+// Con build.format 'file', Astro.url.pathname incluye «.html» (/index.html, /aviso-legal.html);
+// la URL pública es la limpia (/, /aviso-legal), la misma del sitemap.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), site.domain).href;
 const ogImage = await getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
 const ogImageUrl = new URL(ogImage.src, site.domain).href;
 
@@ -86,8 +88,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <Font cssVariable="--font-cormorant" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-albert" preload />

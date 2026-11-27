@@ -2,17 +2,19 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// Salida 100 % estática para Cloudflare Pages.
-// - build.format "file" + trailingSlash "never": /aviso-legal se sirve sin redirección 308.
+// Salida 100 % estática, servida por nginx (Coolify, en una VPS de Oracle).
+// - build.format "file" + trailingSlash "never": genera aviso-legal.html y nginx la sirve como
+//   /aviso-legal, la URL limpia que usan las canónicas y el sitemap.
 // - inlineStylesheets "always": cero hojas de estilo bloqueantes (el CSS va en el HTML).
 // - Fuentes autoalojadas (RGPD: ninguna petición a Google Fonts) con fallbacks métricos
 //   generados por Astro para evitar saltos de maquetación (CLS) al cargar la tipografía.
 export default defineConfig({
-  site: 'https://victoriatours.com', // ⚠️ RELLENAR: dominio definitivo (igual que site.domain)
+  // Dominio público: canónicas, sitemap, robots.txt, Open Graph y datos estructurados salen de aquí.
+  site: 'https://victoriatours.travel',
   output: 'static',
   trailingSlash: 'never',
   // La compresión de Astro elimina los espacios con salto de línea antes de enlaces en línea
-  // («conforme a los<a>términos»). Cloudflare ya sirve el HTML con Brotli.
+  // («conforme a los<a>términos»). nginx ya sirve el HTML comprimido.
   compressHTML: false,
   build: {
     format: 'file',

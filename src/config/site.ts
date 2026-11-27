@@ -25,8 +25,8 @@ import marImg from '../assets/photos/alquiler-mar.jpg';
 
 export const site = {
   name: 'Victoria Tours',
-  /** ⚠️ RELLENAR — Dominio definitivo (cámbialo también en astro.config.mjs → site). */
-  domain: 'https://victoriatours.com',
+  /** Dominio (https://victoriatours.travel): se define una sola vez, en astro.config.mjs → site. */
+  domain: new URL(import.meta.env.SITE).origin,
   description:
     'Viajes a medida por Europa, Australia y Asia, viajes a Europa desde Latinoamérica y alquiler de coches, campers y barcos. Asesor personal por WhatsApp y pago seguro en euros con Stripe.',
 
@@ -34,8 +34,8 @@ export const site = {
   whatsappPhone: '34600000000',
   /** ⚠️ RELLENAR — El mismo número, tal y como se muestra al usuario. */
   whatsappDisplay: '+34 600 000 000',
-  /** ⚠️ RELLENAR — Correo de atención al cliente. */
-  supportEmail: 'hola@victoriatours.com',
+  /** ⚠️ RELLENAR — Correo de atención al cliente (comprueba que el buzón existe). */
+  supportEmail: 'hola@victoriatours.travel',
   /** ⚠️ RELLENAR — Teléfono de atención. */
   phone: '+34 600 000 000',
   /** Horario de atención humana. */
@@ -61,7 +61,7 @@ export const site = {
     /** ⚠️ RELLENAR — Garantía de insolvencia exigida por la Directiva (UE) 2015/2302. */
     insolvencyGuarantee: '[Entidad aseguradora], póliza n.º 0000000',
     /** Fecha de la última revisión de los textos legales. */
-    lastUpdated: '11 de noviembre de 2026',
+    lastUpdated: '26 de noviembre de 2026',
   },
 } as const;
 
@@ -110,8 +110,6 @@ export interface Experience {
   duration: string;
   /** Frase gancho de la ruta. */
   highlight: string;
-  /** Qué incluye (3 puntos, cortos). */
-  includes: [string, string, string];
   image: ImageMetadata;
   imageAlt: string;
   /** Encuadre de la foto en la tarjeta (valor CSS object-position). */
@@ -134,7 +132,6 @@ export const experiences: Experience[] = [
     region: 'España',
     duration: '7 días',
     highlight: 'Patios en flor, la Mezquita de Córdoba y la Alhambra al atardecer, con tren de alta velocidad entre ciudades.',
-    includes: ['Hoteles con encanto en los tres cascos históricos', 'Entradas con hora para la Alhambra y la Mezquita', 'Tren de alta velocidad entre las tres ciudades'],
     image: andaluciaImg,
     imageAlt: 'La Alhambra de Granada al atardecer, con las cumbres nevadas de Sierra Nevada al fondo',
     imagePosition: '50% 45%',
@@ -146,7 +143,6 @@ export const experiences: Experience[] = [
     region: 'Francia',
     duration: '8 días',
     highlight: 'Pueblos de piedra colgados de las colinas, campos de lavanda en julio y el Mediterráneo de Niza a Èze.',
-    includes: ['Mas provenzal en el Luberon y hotel frente al mar en Niza', 'Coche de alquiler con la ruta diseñada día a día', 'Mercado de Aix y cata en Châteauneuf-du-Pape'],
     image: provenzaImg,
     imageAlt: 'El pueblo de Gordes, con sus casas de piedra escalonadas sobre la colina, en la Provenza',
     imagePosition: '50% 55%',
@@ -158,7 +154,6 @@ export const experiences: Experience[] = [
     region: 'Portugal',
     duration: '8 días',
     highlight: 'Tranvías y miradores en Lisboa, la Ribeira de Oporto y un valle de viñedos en terrazas, Patrimonio de la Humanidad.',
-    includes: ['Hoteles en Lisboa y Oporto, y una noche en una quinta', 'Tren entre ciudades y crucero por el Duero', 'Visita a dos bodegas de vino de Oporto'],
     image: dueroImg,
     imageAlt: 'Viñedos en terrazas sobre el río Duero y el pueblo de Pinhão, en el norte de Portugal',
     imagePosition: '55% 50%',
@@ -170,7 +165,6 @@ export const experiences: Experience[] = [
     region: 'Italia',
     duration: '7 días',
     highlight: 'Colinas de cipreses, pueblos medievales y cenas largas en un agriturismo.',
-    includes: ['Agriturismo en Pienza con desayuno', "Coche de alquiler y rutas por la Val d'Orcia", 'Cata de Brunello en Montalcino'],
     image: toscanaImg,
     imageAlt: "Hilera de cipreses junto a un campo arado con luz dorada de tarde en la Val d'Orcia, Toscana",
     imagePosition: '30% 50%',
@@ -182,7 +176,6 @@ export const experiences: Experience[] = [
     region: 'Grecia',
     duration: '9 días',
     highlight: 'Tres islas unidas en ferri, con calas tranquilas y pueblos encalados al borde del acantilado.',
-    includes: ['Hoteles boutique en las tres islas', 'Ferris entre islas con billete reservado', 'Traslados entre puerto y hotel'],
     image: cicladasImg,
     imageAlt: 'Casas blancas de la Chora de Folegandros asomadas a un acantilado sobre el mar Egeo',
     imagePosition: '35% 50%',
@@ -194,7 +187,6 @@ export const experiences: Experience[] = [
     region: 'Suiza',
     duration: '6 días',
     highlight: 'Del valle de Lauterbrunnen a los glaciares, por algunas de las vías más bonitas de Europa.',
-    includes: ['Swiss Travel Pass de 6 días', 'Hoteles en Lauterbrunnen y Zermatt', 'Asiento reservado en el Glacier Express'],
     image: suizaImg,
     imageAlt: 'Chalet de madera sobre un prado verde frente a las cumbres nevadas del valle de Lauterbrunnen, Suiza',
     imagePosition: '45% 60%',
@@ -206,7 +198,6 @@ export const experiences: Experience[] = [
     region: 'Noruega',
     duration: '7 días',
     highlight: 'Pueblos de pescadores entre picos que caen al mar, con luz casi infinita en verano.',
-    includes: ['Rorbuer, las cabañas de pescadores, frente al fiordo', 'Coche de alquiler y ruta diseñada día a día', 'Salida en barco por el Reinefjord'],
     image: lofotenImg,
     imageAlt: 'Casas rojas y blancas de Reine junto al agua, bajo picos iluminados por el atardecer en las islas Lofoten',
     imagePosition: '40% 60%',
@@ -218,7 +209,6 @@ export const experiences: Experience[] = [
     region: 'Islandia',
     duration: '8 días',
     highlight: 'Cascadas, playas de arena negra e icebergs a la deriva en Jökulsárlón.',
-    includes: ['Granjas y hoteles rurales seleccionados', 'Todoterreno con seguro a todo riesgo', 'Navegación entre icebergs'],
     image: islandiaImg,
     imageAlt: 'Icebergs azulados flotando en la laguna glaciar de Jökulsárlón bajo un cielo nublado, Islandia',
     imagePosition: '50% 70%',
@@ -232,7 +222,6 @@ export const experiences: Experience[] = [
     region: 'Australia',
     duration: '15 días',
     highlight: 'La bahía de Sídney, un día en el arrecife de coral y el amanecer en el desierto rojo, con los vuelos internos ya resueltos.',
-    includes: ['Vuelos internos entre Sídney, Cairns y Uluru', 'Barco y snorkel en la Gran Barrera de Coral', 'Amanecer en Uluru con guía local'],
     image: australiaImg,
     imageAlt: 'La Ópera de Sídney y el puente de la bahía vistos desde el agua en un día soleado',
     imagePosition: '40% 40%',
@@ -244,7 +233,6 @@ export const experiences: Experience[] = [
     region: 'Asia · Japón',
     duration: '12 días',
     highlight: 'Del neón de Tokio a las calles de madera de Kioto, con una noche en un ryokan junto a las aguas termales de Hakone.',
-    includes: ['Tren bala con asientos reservados', 'Noche en ryokan con onsen y cena kaiseki', 'Guía local en Kioto y Nara'],
     image: japonImg,
     imageAlt: 'Calle empedrada de Yasaka-dori con casas de madera y farolillos, y la pagoda de Yasaka al fondo, en Kioto',
     imagePosition: '50% 30%',
@@ -620,7 +608,7 @@ export const faqs: Faq[] = [
   {
     question: '¿El presupuesto incluye los vuelos?',
     answerHtml:
-      'Depende del viaje. En las rutas por Europa, Australia y Asia, el presupuesto incluye lo que indica cada ruta (alojamiento, transporte interno, traslados y actividades) pero no los vuelos internacionales; tu asesor puede buscarlos y añadirlos. En los viajes desde Latinoamérica, el vuelo de ida y vuelta desde tu ciudad sí está incluido.',
+      'Depende del viaje. En las rutas por Europa, Australia y Asia, el presupuesto detalla por escrito todo lo incluido (alojamiento, transporte interno, traslados y actividades), pero no los vuelos internacionales; tu asesor puede buscarlos y añadirlos. En los viajes desde Latinoamérica, el vuelo de ida y vuelta desde tu ciudad sí está incluido.',
   },
   {
     question: '¿Necesito visado para viajar a Europa desde Latinoamérica?',

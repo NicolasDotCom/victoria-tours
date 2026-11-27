@@ -8,9 +8,6 @@ test-results/
 playwright-report/
 blob-report/
 
-# Respaldo local de la versión anterior (no se despliega)
-_version-anterior/
-
 # Sistema
 .DS_Store
 Thumbs.db

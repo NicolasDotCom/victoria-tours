@@ -2,13 +2,14 @@
 // Alquiler de vehículos de tierra y agua: dos «cartas» editoriales con un CTA de WhatsApp por
 // vehículo, con el nombre exacto codificado en el mensaje (el precio lo da el asesor).
 import { Picture } from 'astro:assets';
+import { backdrop, type VideoSlot } from '../config/media';
+import { getWhatsAppUrl, rentalCategories, rentalPerks, whatsappMessages, type RentalCategory } from '../config/site';
 import AmbientVideo from './AmbientVideo.astro';
-import VideoControls from './VideoControls.astro';
-import { videos } from '../config/media';
-import { getWhatsAppUrl, rentalCategories, rentalPerks, whatsappMessages } from '../config/site';
-
-const slotOf = (id: string) => (id === 'mar' ? 'sea' : 'road') as 'sea' | 'road';
 import Icon from './Icon.astro';
+import VideoControls from './VideoControls.astro';
+
+/** Hueco de vídeo (config/media.ts) de cada panel. */
+const videoOf = { carretera: 'road', mar: 'sea' } as const satisfies Record<RentalCategory['id'], VideoSlot>;
 ---
 
 <section id="alquiler" class="section" aria-labelledby="alquiler-title">
@@ -29,58 +30,62 @@ import Icon from './Icon.astro';
 
     <div class="mt-14 grid grid-cols-1 gap-16 lg:mt-20 lg:grid-cols-2 lg:gap-10">
       {
-        rentalCategories.map((cat) => (
-          <article aria-labelledby={`alquiler-${cat.id}`} data-rental-category={cat.id}>
-            <div class="rental-panel on-dark">
-              <div class="rental-media">
-                <Picture
-                  src={videos[slotOf(cat.id)]?.poster ?? cat.image}
-                  formats={['avif']}
-                  fallbackFormat="webp"
-                  widths={[480, 640, 800, 1080, 1280]}
-                  sizes="(min-width: 86rem) 39rem, (min-width: 64rem) 46vw, 92vw"
-                  alt={videos[slotOf(cat.id)]?.poster ? videos[slotOf(cat.id)]!.posterAlt! : cat.imageAlt}
-                  quality={50}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <AmbientVideo slot={slotOf(cat.id)} id={`video-${cat.id}`} />
+        rentalCategories.map((cat) => {
+          const video = videoOf[cat.id];
+          const bg = backdrop(video, cat.image, cat.imageAlt);
+          return (
+            <article aria-labelledby={`alquiler-${cat.id}`} data-rental-category={cat.id}>
+              <div class="rental-panel on-dark">
+                <div class="rental-media">
+                  <Picture
+                    src={bg.src}
+                    formats={['avif']}
+                    fallbackFormat="webp"
+                    widths={[480, 640, 800, 1080, 1280]}
+                    sizes="(min-width: 86rem) 39rem, (min-width: 64rem) 46vw, 92vw"
+                    alt={bg.alt}
+                    quality={50}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <AmbientVideo video={video} id={`video-${cat.id}`} />
+                </div>
+                <div class="rental-panel-copy">
+                  <h3 id={`alquiler-${cat.id}`} class="rental-title flex items-center gap-3">
+                    <Icon name={cat.icon} size={28} class="text-gold" />
+                    {cat.title}
+                  </h3>
+                  <p class="mt-2 max-w-md text-paper/85">{cat.intro}</p>
+                </div>
+                <VideoControls video={video} target={`video-${cat.id}`} photoCaption={cat.caption} class="rental-foot" />
               </div>
-              <div class="rental-panel-copy">
-                <h3 id={`alquiler-${cat.id}`} class="rental-title flex items-center gap-3">
-                  <Icon name={cat.icon} size={28} class="text-gold" />
-                  {cat.title}
-                </h3>
-                <p class="mt-2 max-w-md text-paper/85">{cat.intro}</p>
-              </div>
-              <VideoControls slot={slotOf(cat.id)} target={`video-${cat.id}`} photoCaption={cat.caption} class="rental-foot" />
-            </div>
-
-            <ul class="mt-6 border-t border-line" role="list">
-              {cat.options.map((opt) => (
-                <li class="rental-row" data-rental={opt.id}>
-                  <div class="min-w-0">
-                    <h4 class="font-sans text-[1.0625rem] font-semibold leading-snug">{opt.name}</h4>
-                    <p class="small mt-1 text-ink-2">{opt.detail}</p>
-                  </div>
-                  <div class="rental-side">
-                    <a
-                      class="btn btn-outline btn-sm"
-                      href={getWhatsAppUrl(opt.whatsappText)}
-                      target="_blank"
-                      rel="noopener"
-                      data-cta="rental"
-                    >
-                      <Icon name="whatsapp" size={16} />
-                      Consultar
-                      <span class="sr-only">disponibilidad de {opt.name} por WhatsApp (abre WhatsApp)</span>
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))
+  
+              <ul class="mt-6 border-t border-line" role="list">
+                {cat.options.map((opt) => (
+                  <li class="rental-row" data-rental={opt.id}>
+                    <div class="min-w-0">
+                      <h4 class="font-sans text-[1.0625rem] font-semibold leading-snug">{opt.name}</h4>
+                      <p class="small mt-1 text-ink-2">{opt.detail}</p>
+                    </div>
+                    <div class="rental-side">
+                      <a
+                        class="btn btn-outline btn-sm"
+                        href={getWhatsAppUrl(opt.whatsappText)}
+                        target="_blank"
+                        rel="noopener"
+                        data-cta="rental"
+                      >
+                        <Icon name="whatsapp" size={16} />
+                        Consultar
+                        <span class="sr-only">disponibilidad de {opt.name} por WhatsApp (abre WhatsApp)</span>
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })
       }
     </div>
 

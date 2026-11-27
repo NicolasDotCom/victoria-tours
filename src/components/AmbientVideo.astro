@@ -5,17 +5,18 @@
 import { videos, type VideoSlot } from '../config/media';
 
 interface Props {
-  slot: VideoSlot;
+  /** Hueco de config/media.ts. */
+  video: VideoSlot;
   /** id único: lo usa el botón de pausa (aria-controls). */
   id: string;
 }
-const { slot, id } = Astro.props;
-const video = videos[slot];
-const dir = '/video/';
+const { video, id } = Astro.props;
+const clip = videos[video];
+const file = (suffix: string) => `/video/${clip?.base}-${suffix}`;
 ---
 
 {
-  video && (
+  clip && (
     <video
       id={id}
       class="ambient-video"
@@ -25,13 +26,13 @@ const dir = '/video/';
       loop
       preload="none"
       disablepictureinpicture
-      disableremoteplayback
+      disableRemotePlayback
       aria-hidden="true"
       tabindex="-1"
-      data-h264={`${dir}${video.base}-h.mp4`}
-      data-av1={`${dir}${video.base}-h.av1.mp4`}
-      data-h264-v={video.portrait ? `${dir}${video.base}-v.mp4` : undefined}
-      data-av1-v={video.portrait ? `${dir}${video.base}-v.av1.mp4` : undefined}
+      data-h264={file('h.mp4')}
+      data-av1={file('h.av1.mp4')}
+      data-h264-v={clip.portrait ? file('v.mp4') : undefined}
+      data-av1-v={clip.portrait ? file('v.av1.mp4') : undefined}
     />
   )
 }

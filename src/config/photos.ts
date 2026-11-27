@@ -14,16 +14,8 @@ export interface PhotoCredit {
 
 export const photoCredits: PhotoCredit[] = [
   {
-    subject: 'Glacier Express sobre el viaducto de Landwasser (Suiza)',
-    usedIn: 'Portada',
-    author: 'Daniel Schwen',
-    license: 'CC BY-SA 2.5',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:CH_Landwasser_2.jpg',
-  },
-  {
     subject: 'Reine junto a Gravdalsbukta, Lofoten (Noruega)',
-    usedIn: 'Lofoten y el sol de medianoche',
+    usedIn: 'Lofoten y el sol de medianoche · imagen al compartir la web',
     author: 'Ximonic (Simo Räsänen)',
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
