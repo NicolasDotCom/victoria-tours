@@ -83,34 +83,50 @@ generado con IA, pon `ai: true`: la web muestra «Imágenes generadas con IA» j
 como exige el Reglamento europeo de IA (art. 50) para imágenes que imitan lugares reales.
 Un fondo de 20 s ocupa unos 2–5 MB.
 
-Vídeos actuales, todos generados con IA en Higgsfield (fotogramas con Cinema Studio Image 2.5 y
-animación con Kling 4.0), con versión vertical propia donde el hueco ocupa la pantalla del móvil:
+Vídeos actuales, con versión vertical propia donde el hueco ocupa la pantalla del móvil. A
+petición del cliente, lo más visible (cabecera y tarjetas de destinos) es **material real**; el
+resto está generado con IA en Higgsfield (fotogramas con Cinema Studio Image 2.5 y animación con
+Kling 4.0) y lleva el aviso «Imágenes generadas con IA»:
 
-| Hueco | Qué se ve | Peso (AV1, escritorio / móvil) |
-| --- | --- | --- |
-| Cabecera | Montaje de 14 s: Amalfi, París (en barca por el Sena) e islas Whitsunday | ~1,5 MB / ~0,8 MB |
-| Banda | Cena entre cipreses en la Toscana (bucle sin salto) | 0,42 MB / 0,20 MB |
-| Alquiler por carretera | Descapotable en un puerto de los Alpes italianos | 0,60 MB |
-| Alquiler por mar | Velero fondeado en una cala de Croacia (bucle sin salto) | 0,52 MB |
-| Cierre | Oporto a la hora azul, frente a la Ribeira (bucle sin salto) | 0,62 MB / 0,19 MB |
+| Hueco | Qué se ve | Origen | Peso (AV1, escritorio / móvil) |
+| --- | --- | --- | --- |
+| Cabecera | Montaje de 14 s: Positano, el Sena con la Torre Eiffel y una playa de Australia al atardecer | Real (Pexels) | 2,59 MB / 1,47 MB |
+| Banda | Cena entre cipreses en la Toscana (bucle sin salto) | IA | 0,42 MB / 0,20 MB |
+| Alquiler por carretera | Descapotable en un puerto de los Alpes italianos | IA | 0,60 MB |
+| Alquiler por mar | Velero fondeado en una cala de Croacia (bucle sin salto) | IA | 0,52 MB |
+| Cierre | Oporto a la hora azul, frente a la Ribeira (bucle sin salto) | IA | 0,62 MB / 0,19 MB |
 
-Con vídeo, las fotos de respaldo de Oporto, el Stelvio y Hvar no se publican y `/creditos` deja
-de acreditarlas solo (`fallbackFor` en `src/config/photos.ts`); la página explica además que los
-vídeos están generados con IA.
+Los vídeos reales son de **Pexels**: su licencia permite el uso comercial gratuito en una web,
+sin atribución obligatoria, y editarlos; no permite dar a entender que las personas que aparecen
+recomiendan la agencia ni mostrarlas de forma ofensiva. Aun así se acreditan en `/creditos`
+(`videoCredits` en `src/config/photos.ts`, con el enlace a cada vídeo).
+
+Con vídeo, las fotos de respaldo de Oporto, el Stelvio, Hvar y la Toscana no se publican y
+`/creditos` deja de acreditarlas solo (`fallbackFor` en `src/config/photos.ts`); la página explica
+además qué partes están generadas con IA.
 
 ### Vídeos de las tarjetas
 
-Las 5 tarjetas de «¿Con quién viajas?» y las 10 de «Destinos» tienen una escena con personas
-(imagen fija + vídeo de 5 s, generados con IA en Higgsfield: Cinema Studio Image 2.5 y Kling 4.0 a
-720p, con el mismo fotograma al principio y al final). En ordenador, el vídeo se reproduce en bucle
-mientras el ratón está encima de la tarjeta o tiene el foco; en móvil, una sola vez al quedar la
-tarjeta a la vista (así no hace falta botón de pausa). Nunca con «reducir movimiento» ni con
-ahorro de datos. Cada tarjeta lleva la marca «IA» y cada sección el aviso «Imágenes y vídeos
-generados con IA». Pesan 100–330 KB en AV1 y solo se descargan al reproducirse.
+Las 15 tarjetas tienen imagen fija + vídeo de 5 s:
 
-Para cambiar una: guarda su primer fotograma en `src/assets/photos/cards/<id>.jpg`, prepara el
-vídeo con `npm run video:card -- <id> clip.mp4` (`--ancho=960` en las panorámicas de Australia y
-Japón) y pon `video: '<id>'` en la tarjeta de `src/config/site.ts`.
+- **«Destinos» (10): grabaciones reales de Pexels** (Sevilla, lavanda en Provenza, tranvía de
+  Lisboa, Vespas entre cipreses, Santorini, tren del Gornergrat, Lofoten, Jökulsárlón, arrecife
+  de coral y Kioto), recortadas a la tarjeta y con un fundido entre el final y el principio para
+  que el bucle no salte. No llevan marca de IA.
+- **«¿Con quién viajas?» (5): escenas generadas con IA** (Higgsfield, Kling 4.0 a 720p, con el
+  mismo fotograma al principio y al final). Llevan la marca «IA» y la sección el aviso «Imágenes
+  y vídeos generados con IA».
+
+En ordenador, el vídeo se reproduce en bucle mientras el ratón está encima de la tarjeta o tiene
+el foco; en móvil, una sola vez al quedar la tarjeta a la vista (así no hace falta botón de
+pausa). Nunca con «reducir movimiento» ni con ahorro de datos. Pesan 100–440 KB en AV1 y solo se
+descargan al reproducirse.
+
+Para cambiar una: `npm run video:card -- <id> clip.mp4 --desde=0 --dur=5 --aspecto=4:5 --bucle=0.8
+--poster` prepara el vídeo y guarda su primer fotograma como imagen fija en
+`src/assets/photos/cards/<id>.jpg` (`--x`/`--y` sitúan el recorte; en las panorámicas de Australia
+y Japón, sin `--aspecto` y con `--ancho=960`). Luego pon `video: { base: '<id>', ai: false }` en la
+tarjeta de `src/config/site.ts` (`ai: true` si es un vídeo generado con IA).
 
 ## Logotipo y archivos de marca
 
@@ -151,9 +167,10 @@ El favicon (corona, «V» y estela sobre fondo oscuro) y el icono de iOS están 
 5. La razón social y el dominio deben coincidir con los de tu cuenta de Stripe.
 6. Si cambias alguna foto, actualiza `src/config/photos.ts` (las actuales son de Wikimedia
    Commons con licencias CC que exigen atribución, publicada en `/creditos`).
-7. Las imágenes y vídeos de las tarjetas y de los fondos están generados con IA y van marcados como
-   tales. Cuando haya fotos o vídeos reales de viajes de clientes (con su permiso), conviene ir
-   sustituyéndolos: transmiten más confianza.
+7. La cabecera y las tarjetas de destinos son vídeos reales de Pexels; la banda, el alquiler, el
+   cierre y «¿Con quién viajas?» están generados con IA y van marcados como tales. Cuando haya
+   fotos o vídeos de viajes de clientes reales (con su permiso por escrito), conviene ir
+   sustituyendo unos y otros: transmiten aún más confianza.
 
 ## Despliegue (Coolify en una VPS de Oracle)
 

@@ -35,7 +35,7 @@ test.describe('Cero desbordamiento horizontal', () => {
     expect(scrollWidth, `scrollWidth ${scrollWidth} > clientWidth ${clientWidth}`).toBeLessThanOrEqual(clientWidth);
   });
 
-  for (const route of [...LEGAL_ROUTES, { path: '/creditos', heading: 'Créditos fotográficos' }]) {
+  for (const route of [...LEGAL_ROUTES, { path: '/creditos', heading: 'Créditos de imágenes y vídeos' }]) {
     test(`${route.path} no se desborda`, async ({ page }) => {
       await page.goto(route.path);
       const { scrollWidth, clientWidth } = await horizontalOverflow(page);

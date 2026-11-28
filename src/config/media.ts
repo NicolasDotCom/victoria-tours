@@ -40,22 +40,24 @@ export interface AmbientVideo {
 
 export type VideoSlot = 'hero' | 'band' | 'road' | 'sea' | 'closing';
 
-// Todos generados con Higgsfield el 2026-11-27: fotogramas con Cinema Studio Image 2.5 y animación
-// con Kling 4.0. Los fijos (banda, cierre, mar) empiezan y terminan en el mismo fotograma: bucle
-// sin salto. Los verticales son clips propios, con el sujeto arriba (en el móvil el texto tapa
-// la mitad de abajo).
+// La cabecera es material real (Pexels, ver src/config/photos.ts → videoCredits). El resto se
+// generó con Higgsfield el 2026-11-27 (fotogramas con Cinema Studio Image 2.5 y animación con
+// Kling 4.0): los fijos (banda, cierre, mar) empiezan y terminan en el mismo fotograma, bucle sin
+// salto. Los verticales son clips propios, con el sujeto arriba (en el móvil el texto tapa la
+// mitad de abajo).
 export const videos: Record<VideoSlot, AmbientVideo | null> = {
-  // Montaje de tres planos: Amalfi, París (en barca por el Sena) y las islas Whitsunday.
+  // Montaje de tres planos reales: Positano (costa de Amalfi), el Sena con la Torre Eiffel y una
+  // playa de Australia al atardecer; en móvil, los Faraglioni de Capri, la Torre Eiffel y Whitehaven.
   hero: {
     base: 'hero',
     portrait: true,
     poster: {
       src: heroPoster,
       srcPortrait: heroPosterV,
-      alt: 'Una pareja abrazada contempla el mar al amanecer desde una terraza privada sobre la costa, junto a una mesa con el desayuno servido',
+      alt: 'Vista aérea de Positano, con sus casas escalonadas sobre el acantilado y el mar con barcas, en la costa de Amalfi',
     },
-    caption: 'Amalfi · París · Islas Whitsunday',
-    ai: true,
+    caption: 'Amalfi · París · Australia',
+    ai: false,
   },
   band: {
     base: 'band',

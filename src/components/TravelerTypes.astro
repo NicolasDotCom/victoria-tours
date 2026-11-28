@@ -45,7 +45,7 @@ import Icon from './Icon.astro';
                   decoding="async"
                   style={t.imagePosition ? `object-position: ${t.imagePosition}` : undefined}
                 />
-                {t.video && <CardVideo base={t.video} />}
+                {t.video && <CardVideo video={t.video} />}
               </div>
               <div class="traveler-body">
                 <h3 class="traveler-title">{t.label}</h3>

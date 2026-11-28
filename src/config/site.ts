@@ -102,6 +102,12 @@ export function experienceMessage(title: string): string {
   return `Hola, estoy en Europa y quiero consultar disponibilidad y tarifa para la experiencia: ${title}`;
 }
 
+/** Vídeo de una tarjeta: nombre base en public/video/cards/ y si está generado con IA. */
+export interface CardVideo {
+  base: string;
+  ai: boolean;
+}
+
 /* ------------------------------------------------------------------ */
 /* Catálogo                                                            */
 /* ------------------------------------------------------------------ */
@@ -119,9 +125,9 @@ export interface Experience {
   imageAlt: string;
   /** Encuadre de la foto en la tarjeta (valor CSS object-position). */
   imagePosition?: string;
-  /** Vídeo corto de la tarjeta (public/video/cards/<video>.mp4, generado con IA); su primer
-   *  fotograma es `image`. Ver README → «Vídeos de las tarjetas». */
-  video?: string;
+  /** Vídeo corto de la tarjeta (public/video/cards/<base>.mp4); su primer fotograma es `image`.
+   *  `ai`: generado con IA (lleva la marca «IA»). Ver README → «Vídeos de las tarjetas». */
+  video?: CardVideo;
   whatsappText: string;
 }
 
@@ -141,8 +147,8 @@ export const experiences: Experience[] = [
     duration: '7 días',
     highlight: 'Patios en flor, la Mezquita de Córdoba y la Alhambra al atardecer, con tren de alta velocidad entre ciudades.',
     image: cardAndalucia,
-    imageAlt: 'Una pareja abrazada contempla la Alhambra al atardecer desde un mirador de Granada',
-    video: 'andalucia',
+    imageAlt: 'La plaza de España de Sevilla vista entre los arcos de su galería, con gente paseando junto a la fuente',
+    video: { base: 'andalucia', ai: false },
   }),
   experience({
     id: 'provenza',
@@ -152,8 +158,8 @@ export const experiences: Experience[] = [
     duration: '8 días',
     highlight: 'Pueblos de piedra colgados de las colinas, campos de lavanda en julio y el Mediterráneo de Niza a Èze.',
     image: cardProvenza,
-    imageAlt: 'Una pareja cogida de la mano en un campo de lavanda en flor de la Provenza, al atardecer',
-    video: 'provenza',
+    imageAlt: 'Una pareja abrazada en un campo de lavanda en flor al atardecer',
+    video: { base: 'provenza', ai: false },
   }),
   experience({
     id: 'portugal',
@@ -163,8 +169,8 @@ export const experiences: Experience[] = [
     duration: '8 días',
     highlight: 'Tranvías y miradores en Lisboa, la Ribeira de Oporto y un valle de viñedos en terrazas, Patrimonio de la Humanidad.',
     image: cardPortugal,
-    imageAlt: 'Una pareja en una barca de madera navega por el Duero entre viñedos en terrazas, al atardecer',
-    video: 'portugal',
+    imageAlt: 'Un tranvía amarillo histórico recorre una calle empedrada de Lisboa en un día soleado',
+    video: { base: 'portugal', ai: false },
   }),
   experience({
     id: 'toscana',
@@ -174,8 +180,8 @@ export const experiences: Experience[] = [
     duration: '7 días',
     highlight: 'Colinas de cipreses, pueblos medievales y cenas largas en un agriturismo.',
     image: cardToscana,
-    imageAlt: 'Una pareja con sus bicicletas en un camino de tierra entre cipreses en la Val d’Orcia, Toscana',
-    video: 'toscana',
+    imageAlt: 'Un grupo de amigos en Vespa se detiene en un camino de tierra entre cipreses en la Toscana',
+    video: { base: 'toscana', ai: false },
   }),
   experience({
     id: 'cicladas',
@@ -185,8 +191,8 @@ export const experiences: Experience[] = [
     duration: '9 días',
     highlight: 'Tres islas unidas en ferri, con calas tranquilas y pueblos encalados al borde del acantilado.',
     image: cardCicladas,
-    imageAlt: 'Una pareja en la proa de un ferri se acerca a un pueblo encalado sobre un acantilado de las Cícladas',
-    video: 'cicladas',
+    imageAlt: 'Un huésped camina junto a la piscina infinita de un hotel sobre la caldera de Santorini, frente al mar Egeo',
+    video: { base: 'cicladas', ai: false },
   }),
   experience({
     id: 'alpes-suizos',
@@ -196,8 +202,8 @@ export const experiences: Experience[] = [
     duration: '6 días',
     highlight: 'Del valle de Lauterbrunnen a los glaciares, por algunas de las vías más bonitas de Europa.',
     image: cardAlpes,
-    imageAlt: 'Una pareja toma café en un tren panorámico frente a las cumbres nevadas y un glaciar de los Alpes suizos',
-    video: 'alpes-suizos',
+    imageAlt: 'El tren de cremallera del Gornergrat sube entre montañas nevadas con el Matterhorn al fondo, en los Alpes suizos',
+    video: { base: 'alpes-suizos', ai: false },
   }),
   experience({
     id: 'lofoten',
@@ -207,8 +213,8 @@ export const experiences: Experience[] = [
     duration: '7 días',
     highlight: 'Pueblos de pescadores entre picos que caen al mar, con luz casi infinita en verano.',
     image: cardLofoten,
-    imageAlt: 'Una pareja envuelta en una manta junto a una cabaña roja de pescadores, frente a un pico que se refleja en el fiordo de las Lofoten',
-    video: 'lofoten',
+    imageAlt: 'Una cabaña de madera con gente en la terraza, entre prados verdes y bajo un pico de granito de las islas Lofoten',
+    video: { base: 'lofoten', ai: false },
   }),
   experience({
     id: 'islandia',
@@ -218,8 +224,8 @@ export const experiences: Experience[] = [
     duration: '8 días',
     highlight: 'Cascadas, playas de arena negra e icebergs a la deriva en Jökulsárlón.',
     image: cardIslandia,
-    imageAlt: 'Una pareja en una pequeña barca navega entre icebergs azules en la laguna glaciar de Jökulsárlón, en Islandia',
-    video: 'islandia',
+    imageAlt: 'Icebergs azules y blancos flotando en la laguna glaciar de Jökulsárlón, en Islandia',
+    video: { base: 'islandia', ai: false },
   }),
 
   /* --- Más allá de Europa --- */
@@ -231,8 +237,8 @@ export const experiences: Experience[] = [
     duration: '15 días',
     highlight: 'La bahía de Sídney, un día en el arrecife de coral y el amanecer en el desierto rojo, con los vuelos internos ya resueltos.',
     image: cardAustralia,
-    imageAlt: 'Una pareja asomada a la proa de un barco contempla el arrecife de coral bajo el agua turquesa de la Gran Barrera',
-    video: 'australia',
+    imageAlt: 'Peces de colores nadando sobre un arrecife de coral bajo el agua turquesa',
+    video: { base: 'australia', ai: false },
   }),
   experience({
     id: 'japon',
@@ -242,8 +248,8 @@ export const experiences: Experience[] = [
     duration: '12 días',
     highlight: 'Del neón de Tokio a las calles de madera de Kioto, con una noche en un ryokan junto a las aguas termales de Hakone.',
     image: cardJapon,
-    imageAlt: 'Una pareja en yukata toma té en la galería de un ryokan de Hakone, frente a arces rojos y montañas con niebla',
-    video: 'japon',
+    imageAlt: 'Una mujer en kimono con sombrilla de papel pasea por una calle de Kioto, con la pagoda de Yasaka al fondo',
+    video: { base: 'japon', ai: false },
   }),
 ];
 
@@ -347,8 +353,8 @@ export interface TravelerType {
   image: ImageMetadata;
   imageAlt: string;
   imagePosition?: string;
-  /** Vídeo corto de la tarjeta (public/video/cards/<video>.mp4, generado con IA). */
-  video?: string;
+  /** Vídeo corto de la tarjeta (ver Experience.video). */
+  video?: CardVideo;
   whatsappText: string;
 }
 
@@ -364,7 +370,7 @@ export const travelerTypes: TravelerType[] = [
     line: 'Hoteles con encanto, cenas sin prisa y rutas a vuestro ritmo.',
     image: cardPareja,
     imageAlt: 'Una pareja cena a la luz de las velas en el patio de un hotel con encanto, mientras él sirve el vino',
-    video: 'pareja',
+    video: { base: 'pareja', ai: true },
     whatsappText: travelerMessage('viajamos en pareja'),
   },
   {
@@ -373,7 +379,7 @@ export const travelerTypes: TravelerType[] = [
     line: 'Islas, detalles sorpresa y un viaje que se recuerda siempre.',
     image: cardLunaDeMiel,
     imageAlt: 'Una pareja de recién casados brinda en una terraza sobre el mar, junto a una mesa con flores blancas',
-    video: 'luna-de-miel',
+    video: { base: 'luna-de-miel', ai: true },
     whatsappText: travelerMessage('vamos de luna de miel'),
   },
   {
@@ -382,7 +388,7 @@ export const travelerTypes: TravelerType[] = [
     line: 'Trayectos cortos, alojamientos amplios y planes para todas las edades.',
     image: cardFamilia,
     imageAlt: 'Una familia con dos niños hace un pícnic en un prado junto a un lago, mientras el padre señala el paisaje',
-    video: 'familia',
+    video: { base: 'familia', ai: true },
     whatsappText: travelerMessage('viajamos en familia'),
   },
   {
@@ -391,7 +397,7 @@ export const travelerTypes: TravelerType[] = [
     line: 'Casas para el grupo, catas, barcos y reservas para todos.',
     image: cardAmigos,
     imageAlt: 'Un grupo de amigos brinda y ríe alrededor de una mesa con aperitivos en un patio de piedra al atardecer',
-    video: 'amigos',
+    video: { base: 'amigos', ai: true },
     whatsappText: travelerMessage('viajamos con amigos'),
   },
   {
@@ -400,7 +406,7 @@ export const travelerTypes: TravelerType[] = [
     line: 'Rutas seguras, buena conexión y un asesor siempre a un mensaje.',
     image: cardSolo,
     imageAlt: 'Una mujer que viaja sola sonríe al mirar el móvil en la terraza de un café de Lisboa, con un tranvía amarillo al fondo',
-    video: 'solo',
+    video: { base: 'solo', ai: true },
     whatsappText: `Hola, viajo por mi cuenta y quiero organizar un viaje a medida con ${site.name}. Te cuento lo que tengo en mente:`,
   },
 ];

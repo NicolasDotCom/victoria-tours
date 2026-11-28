@@ -95,7 +95,7 @@ test.describe('Semántica y accesibilidad', () => {
 });
 
 test.describe('Vídeos de las tarjetas', () => {
-  test('cada tarjeta lleva su vídeo diferido y la marca de IA', async ({ page }) => {
+  test('cada tarjeta lleva su vídeo diferido; la marca de IA, solo las generadas con IA', async ({ page }) => {
     await page.goto('/');
     const videos = page.locator('#como-viajas video[data-card-video], #destinos video[data-card-video]');
     await expect(videos).toHaveCount(15); // 5 tipos de viajero + 10 destinos
@@ -105,10 +105,12 @@ test.describe('Vídeos de las tarjetas', () => {
       expect(await v.getAttribute('src')).toBeNull(); // nada se descarga al cargar la página
       expect(await v.getAttribute('data-av1')).toMatch(/^\/video\/cards\/[\w-]+\.av1\.mp4$/);
     }
-    await expect(page.locator('#como-viajas .ai-chip, #destinos .ai-chip')).toHaveCount(15);
-    for (const section of ['#como-viajas', '#destinos']) {
-      await expect(page.locator(section)).toContainText('generados con IA');
-    }
+    // «¿Con quién viajas?»: escenas generadas con IA (marca en cada tarjeta y aviso en la sección).
+    await expect(page.locator('#como-viajas .ai-chip')).toHaveCount(5);
+    await expect(page.locator('#como-viajas')).toContainText('generados con IA');
+    // «Destinos»: grabaciones reales (Pexels), sin marca de IA.
+    await expect(page.locator('#destinos .ai-chip')).toHaveCount(0);
+    await expect(page.locator('#destinos')).not.toContainText('generados con IA');
   });
 
   test('en ordenador, la tarjeta se anima al pasar el ratón y se detiene al salir', async ({ page }, info) => {

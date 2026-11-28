@@ -3,13 +3,15 @@
 // fotograma. No lleva src: el script de BaseLayout lo carga solo cuando hace falta. En ordenador
 // se reproduce en bucle mientras el ratón está encima o la tarjeta tiene el foco; en pantallas
 // táctiles, una sola vez (5 s) al quedar la tarjeta a la vista. Nunca con «reducir movimiento» ni
-// con ahorro de datos. Incluye la marca «IA» (Reglamento (UE) 2024/1689, art. 50).
+// con ahorro de datos. Si está generado con IA, lleva la marca «IA» (Reglamento (UE) 2024/1689,
+// art. 50); los vídeos reales (Pexels) no la llevan.
+import type { CardVideo } from '../config/site';
+
 interface Props {
-  /** Nombre base en public/video/cards/: <base>.mp4 (H.264) y <base>.av1.mp4 (AV1). */
-  base: string;
+  video: CardVideo;
 }
-const { base } = Astro.props;
-const file = (ext: string) => `/video/cards/${base}${ext}`;
+const { video } = Astro.props;
+const file = (ext: string) => `/video/cards/${video.base}${ext}`;
 ---
 
 <video
@@ -26,4 +28,4 @@ const file = (ext: string) => `/video/cards/${base}${ext}`;
   data-h264={file('.mp4')}
   data-av1={file('.av1.mp4')}
 ></video>
-<span class="ai-chip" aria-hidden="true">IA</span>
+{video.ai && <span class="ai-chip" aria-hidden="true">IA</span>}

@@ -36,7 +36,7 @@ const sizes = wide
       decoding="async"
       style={exp.imagePosition ? `object-position: ${exp.imagePosition}` : undefined}
     />
-    {exp.video && <CardVideo base={exp.video} />}
+    {exp.video && <CardVideo video={exp.video} />}
     <span class="dest-tag">{exp.duration}</span>
     <div class="dest-overlay">
       <p class="dest-region">{exp.region}<span class="sr-only">, {exp.duration}</span></p>

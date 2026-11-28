@@ -1,17 +1,50 @@
 ---
 import { videos } from '../config/media';
-import { photoCredits } from '../config/photos';
+import { photoCredits, videoCredits, videoLicense } from '../config/photos';
 import LegalLayout from '../layouts/LegalLayout.astro';
 
 const hasAiVideos = Object.values(videos).some((video) => video?.ai);
 ---
 
 <LegalLayout
-  title="Créditos fotográficos · Victoria Tours"
-  description="Autoría y licencias de las fotografías publicadas en Victoria Tours."
-  heading="Créditos fotográficos"
-  intro="Las fotografías de esta web se publican bajo licencias Creative Commons. Gracias a sus autores."
+  title="Créditos de imágenes y vídeos · Victoria Tours"
+  description="Autoría y licencias de las fotografías y vídeos publicados en Victoria Tours."
+  heading="Créditos de imágenes y vídeos"
+  intro="Las fotografías y los vídeos reales de esta web se publican con licencias que permiten su uso. Gracias a sus autores."
 >
+  <h2>Vídeos</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Créditos de los vídeos">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Vídeo</th>
+          <th scope="col">Licencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          videoCredits.map((v) => (
+            <tr>
+              <td>
+                <a href={v.sourceUrl} rel="noopener">{v.subject}</a>
+                <br />
+                <span class="small text-ink-2">{v.usedIn}</span>
+              </td>
+              <td>
+                <a href={videoLicense.url} rel="noopener license">{videoLicense.name}</a>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="small text-ink-2">
+    Grabaciones reales de Pexels, recortadas y con corrección de color para su publicación web. Las
+    personas que aparecen no son clientes de Victoria Tours ni la recomiendan.
+  </p>
+
+  <h2>Fotografías</h2>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Créditos de las fotografías">
     <table>
       <thead>
@@ -43,14 +76,19 @@ const hasAiVideos = Object.values(videos).some((video) => video?.ai);
   <p class="small text-ink-2">
     Las imágenes se han redimensionado y recortado para su publicación web. Fuente: Wikimedia Commons.
   </p>
+
   {
     hasAiVideos && (
-      <p class="small text-ink-2">
-        Los vídeos de fondo y las imágenes y vídeos de las tarjetas de la portada están generados
-        con inteligencia artificial (Higgsfield) a partir de indicaciones escritas. Recrean lugares
-        reales con fines ilustrativos: las personas que aparecen no existen y no muestran
-        alojamientos ni servicios concretos.
-      </p>
+      <>
+        <h2>Contenido generado con IA</h2>
+        <p class="small text-ink-2">
+          Los vídeos de la banda «Europa no se recorre, se saborea», de los paneles de alquiler y del
+          cierre, y las imágenes y vídeos de las tarjetas «¿Con quién viajas?», están generados con
+          inteligencia artificial (Higgsfield) a partir de indicaciones escritas. Recrean lugares
+          reales con fines ilustrativos: las personas que aparecen no existen y no muestran
+          alojamientos ni servicios concretos. Todos llevan el aviso correspondiente en la portada.
+        </p>
+      </>
     )
   }
 </LegalLayout>
