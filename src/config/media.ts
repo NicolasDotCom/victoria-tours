@@ -46,8 +46,8 @@ export type VideoSlot = 'hero' | 'band' | 'road' | 'sea' | 'closing';
 // salto. Los verticales son clips propios, con el sujeto arriba (en el móvil el texto tapa la
 // mitad de abajo).
 export const videos: Record<VideoSlot, AmbientVideo | null> = {
-  // Montaje de tres planos reales: Positano (costa de Amalfi), el Sena con la Torre Eiffel y una
-  // playa de Australia al atardecer; en móvil, los Faraglioni de Capri, la Torre Eiffel y Whitehaven.
+  // Montaje de cuatro planos reales: Positano (costa de Amalfi), el Sena con la Torre Eiffel, Cartagena y una
+  // playa de Australia al atardecer; en móvil, los Faraglioni de Capri, la Torre Eiffel, una calle de Cartagena y Whitehaven.
   hero: {
     base: 'hero',
     portrait: true,
@@ -56,7 +56,7 @@ export const videos: Record<VideoSlot, AmbientVideo | null> = {
       srcPortrait: heroPosterV,
       alt: 'Vista aérea de Positano, con sus casas escalonadas sobre el acantilado y el mar con barcas, en la costa de Amalfi',
     },
-    caption: 'Amalfi · París · Australia',
+    caption: 'Amalfi · París · Cartagena · Australia',
     ai: false,
   },
   band: {

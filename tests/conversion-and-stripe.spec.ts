@@ -67,14 +67,15 @@ test.describe('Embudo de WhatsApp intacto', () => {
   test('cada destino codifica en ?text= su nombre exacto', async ({ page }) => {
     await page.goto('/');
     const cards = page.locator('#destinos article[data-experience]');
-    await expect(cards).toHaveCount(10); // 8 en Europa + 2 fuera de Europa
+    await expect(cards).toHaveCount(16); // 8 en Europa + 6 en Colombia + 2 fuera de Europa
     await expect(page.locator('[data-destination-group="europa"] article')).toHaveCount(8);
+    await expect(page.locator('[data-destination-group="colombia"] article')).toHaveCount(6);
     await expect(page.locator('[data-destination-group="mundo"] article')).toHaveCount(2);
-    for (const id of ['andalucia', 'provenza', 'portugal', 'australia', 'japon']) {
+    for (const id of ['andalucia', 'provenza', 'portugal', 'cartagena', 'san-andres', 'eje-cafetero', 'bogota', 'medellin', 'santa-marta', 'australia', 'japon']) {
       await expect(page.locator(`article[data-experience="${id}"]`)).toHaveCount(1);
     }
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 16; i++) {
       const card = cards.nth(i);
       const title = (await card.locator('h4').innerText()).trim();
       const cta = card.getByRole('link', { name: /Consultar disponibilidad por WhatsApp/ });
@@ -84,10 +85,8 @@ test.describe('Embudo de WhatsApp intacto', () => {
       expect(href).toMatch(WA_PATTERN);
       // El título viaja codificado en la URL…
       expect(href).toContain(encodeURIComponent(title));
-      // …y el mensaje decodificado es el del brief.
-      expect(decodedText(href)).toBe(
-        `Hola, estoy en Europa y quiero consultar disponibilidad y tarifa para la experiencia: ${title}`,
-      );
+      // …y el mensaje decodificado es el acordado (neutro: escriben desde Europa y desde Latinoamérica).
+      expect(decodedText(href)).toBe(`Hola, quiero consultar disponibilidad y tarifa para la experiencia: ${title}`);
     }
   });
 

@@ -98,7 +98,7 @@ test.describe('Vídeos de las tarjetas', () => {
   test('cada tarjeta lleva su vídeo diferido; la marca de IA, solo las generadas con IA', async ({ page }) => {
     await page.goto('/');
     const videos = page.locator('#como-viajas video[data-card-video], #destinos video[data-card-video]');
-    await expect(videos).toHaveCount(15); // 5 tipos de viajero + 10 destinos
+    await expect(videos).toHaveCount(21); // 5 tipos de viajero + 16 destinos
     for (const v of await videos.all()) {
       await expect(v).toHaveAttribute('preload', 'none');
       await expect(v).toHaveAttribute('aria-hidden', 'true');

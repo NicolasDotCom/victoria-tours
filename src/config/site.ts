@@ -10,15 +10,21 @@ import cardAlpes from '../assets/photos/cards/alpes-suizos.jpg';
 import cardAmigos from '../assets/photos/cards/amigos.jpg';
 import cardAndalucia from '../assets/photos/cards/andalucia.jpg';
 import cardAustralia from '../assets/photos/cards/australia.jpg';
+import cardBogota from '../assets/photos/cards/bogota.jpg';
+import cardCartagena from '../assets/photos/cards/cartagena.jpg';
 import cardCicladas from '../assets/photos/cards/cicladas.jpg';
+import cardEjeCafetero from '../assets/photos/cards/eje-cafetero.jpg';
 import cardFamilia from '../assets/photos/cards/familia.jpg';
 import cardIslandia from '../assets/photos/cards/islandia.jpg';
 import cardJapon from '../assets/photos/cards/japon.jpg';
 import cardLofoten from '../assets/photos/cards/lofoten.jpg';
 import cardLunaDeMiel from '../assets/photos/cards/luna-de-miel.jpg';
+import cardMedellin from '../assets/photos/cards/medellin.jpg';
 import cardPareja from '../assets/photos/cards/pareja.jpg';
 import cardPortugal from '../assets/photos/cards/portugal.jpg';
 import cardProvenza from '../assets/photos/cards/provenza.jpg';
+import cardSanAndres from '../assets/photos/cards/san-andres.jpg';
+import cardSantaMarta from '../assets/photos/cards/santa-marta.jpg';
 import cardSolo from '../assets/photos/cards/solo.jpg';
 import cardToscana from '../assets/photos/cards/toscana.jpg';
 import carreteraImg from '../assets/photos/alquiler-carretera.jpg';
@@ -33,7 +39,7 @@ export const site = {
   /** Dominio (https://victoriatours.travel): se define una sola vez, en astro.config.mjs → site. */
   domain: new URL(import.meta.env.SITE).origin,
   description:
-    'Viajes a medida por Europa, Australia y Asia, viajes a Europa desde Latinoamérica y alquiler de coches, campers y barcos. Asesor personal por WhatsApp y pago seguro en euros con Stripe.',
+    'Viajes a medida por Europa, Colombia, Australia y Asia, viajes a Europa desde Latinoamérica y alquiler de coches, campers y barcos. Asesor personal por WhatsApp y pago seguro en euros con Stripe.',
 
   /** ⚠️ RELLENAR — WhatsApp del asesor en formato internacional, solo dígitos (sin +, espacios ni guiones). */
   whatsappPhone: '34600000000',
@@ -99,7 +105,7 @@ export const whatsappMessages = {
 
 /** Mensaje de WhatsApp de cada experiencia: incluye el nombre exacto de la ruta. */
 export function experienceMessage(title: string): string {
-  return `Hola, estoy en Europa y quiero consultar disponibilidad y tarifa para la experiencia: ${title}`;
+  return `Hola, quiero consultar disponibilidad y tarifa para la experiencia: ${title}`;
 }
 
 /** Vídeo de una tarjeta: nombre base en public/video/cards/ y si está generado con IA. */
@@ -115,7 +121,7 @@ export interface CardVideo {
 export interface Experience {
   id: string;
   /** Bloque del catálogo: rutas por Europa o destinos lejanos. */
-  group: 'europa' | 'mundo';
+  group: 'europa' | 'colombia' | 'mundo';
   title: string;
   region: string;
   duration: string;
@@ -226,6 +232,74 @@ export const experiences: Experience[] = [
     image: cardIslandia,
     imageAlt: 'Icebergs azules y blancos flotando en la laguna glaciar de Jökulsárlón, en Islandia',
     video: { base: 'islandia', ai: false },
+  }),
+
+  /* --- Colombia --- */
+  experience({
+    id: 'cartagena',
+    group: 'colombia',
+    title: 'Cartagena de Indias y las islas del Rosario',
+    region: 'Caribe colombiano',
+    duration: '5 días',
+    highlight: 'Calles coloniales llenas de flores, el atardecer sobre la muralla y un día de barco por las islas del Rosario.',
+    image: cardCartagena,
+    imageAlt: 'Una pareja pasea de la mano por una calle colonial de casas de colores con flores en los balcones, en Cartagena de Indias',
+    video: { base: 'cartagena', ai: false },
+  }),
+  experience({
+    id: 'san-andres',
+    group: 'colombia',
+    title: 'San Andrés y el mar de los siete colores',
+    region: 'Caribe colombiano',
+    duration: '6 días',
+    highlight: 'Cayos de arena blanca como Johnny Cay, snorkel en aguas cristalinas y un mar con siete tonos de azul.',
+    image: cardSanAndres,
+    imageAlt: 'Johnny Cay, un cayo de palmeras y arena blanca, sobre un mar turquesa transparente en San Andrés',
+    video: { base: 'san-andres', ai: false },
+  }),
+  experience({
+    id: 'eje-cafetero',
+    group: 'colombia',
+    title: 'Eje Cafetero: Salento, el Valle del Cocora, Pereira y Armenia',
+    region: 'Paisaje Cultural Cafetero',
+    duration: '6 días',
+    highlight: 'Fincas de café, las palmas de cera del Valle del Cocora y los pueblos de colores de un paisaje Patrimonio de la Humanidad.',
+    image: cardEjeCafetero,
+    imageAlt: 'Palmas de cera altísimas sobre las laderas verdes del Valle del Cocora, en el Eje Cafetero',
+    video: { base: 'eje-cafetero', ai: false },
+  }),
+  experience({
+    id: 'bogota',
+    group: 'colombia',
+    title: 'Bogotá: La Candelaria y Monserrate',
+    region: 'Andes colombianos',
+    duration: '4 días',
+    highlight: 'El barrio colonial de La Candelaria, el Museo del Oro y la ciudad a tus pies desde el cerro de Monserrate.',
+    image: cardBogota,
+    imageAlt: 'El santuario blanco de Monserrate en lo alto del cerro, con Bogotá extendiéndose al fondo',
+    video: { base: 'bogota', ai: false },
+  }),
+  experience({
+    id: 'medellin',
+    group: 'colombia',
+    title: 'Medellín y Guatapé',
+    region: 'Antioquia',
+    duration: '5 días',
+    highlight: 'La ciudad de la eterna primavera, el arte urbano de la Comuna 13 y la vista desde la Piedra del Peñol en Guatapé.',
+    image: cardMedellin,
+    imageAlt: 'La Piedra del Peñol se alza sobre las islas verdes del embalse de Guatapé, en Antioquia',
+    video: { base: 'medellin', ai: false },
+  }),
+  experience({
+    id: 'santa-marta',
+    group: 'colombia',
+    title: 'Santa Marta y el Parque Tayrona',
+    region: 'Caribe colombiano',
+    duration: '5 días',
+    highlight: 'Playas salvajes entre la selva y el mar en el Tayrona, con el Cabo San Juan, y cafetales en las montañas de Minca.',
+    image: cardSantaMarta,
+    imageAlt: 'El mirador de techo de palma del Cabo San Juan sobre las rocas, rodeado de mar turquesa, en el Parque Tayrona',
+    video: { base: 'santa-marta', ai: false },
   }),
 
   /* --- Más allá de Europa --- */
@@ -624,12 +698,17 @@ export const faqs: Faq[] = [
   {
     question: '¿El presupuesto incluye los vuelos?',
     answerHtml:
-      'Depende del viaje. En las rutas por Europa, Australia y Asia, el presupuesto detalla por escrito todo lo incluido (alojamiento, transporte interno, traslados y actividades), pero no los vuelos internacionales; tu asesor puede buscarlos y añadirlos. En los viajes desde Latinoamérica, el vuelo de ida y vuelta desde tu ciudad sí está incluido.',
+      'Depende del viaje. En las rutas por Europa, Colombia, Australia y Asia, el presupuesto detalla por escrito todo lo incluido (alojamiento, transporte interno, traslados y actividades), pero no los vuelos internacionales; tu asesor puede buscarlos y añadirlos. En los viajes desde Latinoamérica, el vuelo de ida y vuelta desde tu ciudad sí está incluido.',
   },
   {
     question: '¿Necesito visado para viajar a Europa desde Latinoamérica?',
     answerHtml:
       'Con pasaporte de Brasil, Colombia, Argentina, Chile o Perú no necesitas visado para estancias turísticas de hasta 90 días (dentro de un periodo de 180) en el espacio Schengen. El pasaporte debe seguir vigente al menos tres meses después de tu salida de Europa, y necesitarás la autorización electrónica ETIAS cuando sea obligatoria. Antes de pagar te enviamos por escrito los requisitos actualizados para tu caso.',
+  },
+  {
+    question: '¿Qué necesito para viajar a Colombia?',
+    answerHtml:
+      'Con pasaporte de un país de la Unión Europea o de la mayoría de países latinoamericanos no necesitas visado para estancias turísticas de hasta 90 días. Antes de pagar te enviamos por escrito los requisitos de entrada vigentes y las vacunas recomendadas para tu ruta (por ejemplo, la de la fiebre amarilla si vas al Parque Tayrona o a la Amazonía).',
   },
   {
     question: '¿Qué necesito para alquilar un coche, una camper o un barco?',

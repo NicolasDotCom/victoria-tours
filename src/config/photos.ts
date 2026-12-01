@@ -64,6 +64,16 @@ const allPhotoCredits: PhotoCredit[] = [
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia,_20250605_1623_9879.jpg',
   },
+  {
+    // No hay vídeo libre verificable de San Andrés: la tarjeta usa esta foto real, recortada y
+    // con un acercamiento lento hecho con ffmpeg (ver README → «Vídeos de las tarjetas»).
+    subject: 'Johnny Cay, San Andrés (Colombia)',
+    usedIn: 'San Andrés y el mar de los siete colores (recortada y con movimiento de cámara)',
+    author: 'Mario Carvajal',
+    license: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Johny_Cay.jpg',
+  },
 ];
 
 /** Créditos de las fotos que se publican de verdad: las de respaldo, solo si su hueco no tiene vídeo. */
@@ -87,9 +97,11 @@ const pexels = (slug: string) => `https://www.pexels.com/video/${slug}/`;
 export const videoCredits: VideoCredit[] = [
   { subject: 'Vista aérea de Positano y la costa de Amalfi', usedIn: 'Portada (ordenador)', sourceUrl: pexels('aerial-view-of-amalfi-coastline-and-village-30448942') },
   { subject: 'El Sena al atardecer con la Torre Eiffel', usedIn: 'Portada (ordenador)', sourceUrl: pexels('ferry-boats-in-the-river-seine-at-sunset-12308438') },
+  { subject: 'Vista aérea del centro histórico de Cartagena de Indias', usedIn: 'Portada (ordenador)', sourceUrl: pexels('aerial-view-of-cartagena-s-historic-skyline-30391239') },
   { subject: 'Pareja paseando por una playa al atardecer', usedIn: 'Portada (ordenador)', sourceUrl: pexels('romantic-walk-along-a-serene-evening-beach-32885106') },
   { subject: 'Los Faraglioni de Capri desde la costa', usedIn: 'Portada (móvil)', sourceUrl: pexels('breathtaking-amalfi-coastline-with-azure-sea-31744145') },
   { subject: 'Barco por el Sena junto a la Torre Eiffel', usedIn: 'Portada (móvil)', sourceUrl: pexels('scenic-seine-river-cruise-by-eiffel-tower-29909619') },
+  { subject: 'Calle colonial del centro de Cartagena', usedIn: 'Portada (móvil)', sourceUrl: pexels('charming-colonial-architecture-in-bustling-street-31902359') },
   { subject: 'Vista aérea de las islas Whitsunday', usedIn: 'Portada (móvil)', sourceUrl: pexels('stunning-aerial-view-of-turquoise-ocean-channel-29175571') },
   { subject: 'Plaza de España de Sevilla', usedIn: 'Andalucía: Sevilla, Córdoba y Granada', sourceUrl: pexels('plaza-de-espana-bustling-with-tourists-in-seville-40556570') },
   { subject: 'Pareja en un campo de lavanda', usedIn: 'Provenza y la Costa Azul', sourceUrl: pexels('man-hugging-a-woman-5102858') },
@@ -99,6 +111,11 @@ export const videoCredits: VideoCredit[] = [
   { subject: 'Tren del Gornergrat con el Matterhorn', usedIn: 'Alpes suizos en tren panorámico', sourceUrl: pexels('scenic-train-journey-at-matterhorn-mountain-33841183') },
   { subject: 'Cabaña en las islas Lofoten', usedIn: 'Lofoten y el sol de medianoche', sourceUrl: pexels('scenic-norwegian-cabin-in-lush-lofoten-34434951') },
   { subject: 'Icebergs en la laguna de Jökulsárlón', usedIn: 'Islandia: costa sur y laguna glaciar', sourceUrl: pexels('stunning-icebergs-in-iceland-s-jokulsarlon-lagoon-28859274') },
+  { subject: 'Pareja en una calle del barrio de San Diego, Cartagena', usedIn: 'Cartagena de Indias y las islas del Rosario', sourceUrl: pexels('calles-de-cartagena-barrio-san-diego-27600235') },
+  { subject: 'Palmas de cera del Valle del Cocora', usedIn: 'Eje Cafetero', sourceUrl: pexels('drone-video-of-giant-palm-trees-in-the-cocora-valley-colombia-16263006') },
+  { subject: 'Santuario de Monserrate, Bogotá', usedIn: 'Bogotá: La Candelaria y Monserrate', sourceUrl: pexels('scenic-view-from-monserrate-hill-in-bogota-37195976') },
+  { subject: 'Piedra del Peñol, Guatapé', usedIn: 'Medellín y Guatapé', sourceUrl: pexels('piedra-del-penol-28051628') },
+  { subject: 'Cabo San Juan, Parque Tayrona', usedIn: 'Santa Marta y el Parque Tayrona', sourceUrl: pexels('drone-footage-of-cape-san-juan-in-tayrona-national-park-colombia-13820395') },
   { subject: 'Arrecife de coral', usedIn: 'Australia: Sídney, la Gran Barrera y Uluru', sourceUrl: pexels('vibrant-coral-reef-underwater-scene-32954420') },
   { subject: 'Paseo en kimono por una calle de Kioto', usedIn: 'Japón esencial: Tokio, Hakone y Kioto', sourceUrl: pexels('woman-in-kimono-strolling-kyoto-street-31385443') },
 ];

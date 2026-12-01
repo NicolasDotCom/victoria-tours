@@ -1,6 +1,6 @@
 # Victoria Tours
 
-Landing estática de viajes a medida por Europa, Australia y Asia, viajes a Europa desde
+Landing estática de viajes a medida por Europa, Colombia, Australia y Asia, viajes a Europa desde
 Latinoamérica (Brasil, Colombia, Argentina, Chile y Perú, con vuelo incluido) y alquiler de
 vehículos (coches, campers, veleros, yates…). Conversión 100 % por WhatsApp y cobro con enlaces
 de pago de Stripe en euros (tarjeta, Apple Pay, Google Pay y Klarna).
@@ -40,7 +40,7 @@ Las pruebas usan el Chrome instalado en el sistema (`channel: 'chrome'`) y el pu
 | Dominio (canónicas, sitemap, Open Graph y datos estructurados lo toman de aquí) | `astro.config.mjs` → `site` |
 | WhatsApp, correo, teléfono, horario, datos fiscales y legales | `src/config/site.ts` → `site` |
 | Mensajes prellenados de WhatsApp por botón | `src/config/site.ts` → `whatsappMessages` |
-| Catálogo de 10 experiencias (8 en Europa y 2 fuera de Europa, en tarjetas panorámicas) | `src/config/site.ts` → `experiences` (`group`) |
+| Catálogo de 16 experiencias (8 en Europa, 6 en Colombia y 2 fuera de Europa, en tarjetas panorámicas) | `src/config/site.ts` → `experiences` (`group`) |
 | «¿Con quién viajas?» (pareja, luna de miel, familia, amigos, solo) | `src/config/site.ts` → `travelerTypes` |
 | Vídeos de fondo (cabecera, banda, alquiler, cierre) | `src/config/media.ts` y `public/video/` |
 | Viajes desde Latinoamérica (ciudades de salida, ruta, vuelo) | `src/config/site.ts` → `latamTrips` y `latamPerks` |
@@ -55,7 +55,7 @@ Las pruebas usan el Chrome instalado en el sistema (`channel: 'chrome'`) y el pu
 La web no publica precios: el asesor envía el presupuesto por WhatsApp. Los mensajes se generan
 solos a partir de los datos, para que el asesor sepa qué te interesa:
 
-- Experiencia: «Hola, estoy en Europa y quiero consultar disponibilidad y tarifa para la experiencia: [Título]».
+- Experiencia: «Hola, quiero consultar disponibilidad y tarifa para la experiencia: [Título]» (neutro: escriben desde Europa y desde Latinoamérica).
 - Salida desde Latinoamérica: «Hola, escribo desde [País] y quiero viajar a Europa: [Ruta], [Días], con vuelo incluido. Fechas y número de viajeros:».
 - Alquiler: «Hola, quiero consultar disponibilidad y tarifa para alquilar: [Vehículo]. Destino y fechas:».
 - Tipo de viajero: «Hola, viajamos en pareja y queremos organizar un viaje a medida con Victoria Tours. Te cuento lo que tenemos en mente:» (y equivalentes).
@@ -90,7 +90,7 @@ Kling 4.0) y lleva el aviso «Imágenes generadas con IA»:
 
 | Hueco | Qué se ve | Origen | Peso (AV1, escritorio / móvil) |
 | --- | --- | --- | --- |
-| Cabecera | Montaje de 14 s: Positano, el Sena con la Torre Eiffel y una playa de Australia al atardecer | Real (Pexels) | 2,59 MB / 1,47 MB |
+| Cabecera | Montaje de 16 s: Positano, el Sena con la Torre Eiffel, Cartagena de Indias y una playa de Australia al atardecer | Real (Pexels) | 2,91 MB / 1,63 MB |
 | Banda | Cena entre cipreses en la Toscana (bucle sin salto) | IA | 0,42 MB / 0,20 MB |
 | Alquiler por carretera | Descapotable en un puerto de los Alpes italianos | IA | 0,60 MB |
 | Alquiler por mar | Velero fondeado en una cala de Croacia (bucle sin salto) | IA | 0,52 MB |
@@ -107,12 +107,17 @@ además qué partes están generadas con IA.
 
 ### Vídeos de las tarjetas
 
-Las 15 tarjetas tienen imagen fija + vídeo de 5 s:
+Las 21 tarjetas tienen imagen fija + vídeo de 5 s:
 
-- **«Destinos» (10): grabaciones reales de Pexels** (Sevilla, lavanda en Provenza, tranvía de
-  Lisboa, Vespas entre cipreses, Santorini, tren del Gornergrat, Lofoten, Jökulsárlón, arrecife
-  de coral y Kioto), recortadas a la tarjeta y con un fundido entre el final y el principio para
-  que el bucle no salte. No llevan marca de IA.
+- **«Destinos» (16): imágenes reales, sin marca de IA**. 15 son grabaciones de Pexels. Europa:
+  Sevilla, lavanda en Provenza, tranvía de Lisboa, Vespas entre cipreses, Santorini, tren del
+  Gornergrat, Lofoten y Jökulsárlón. Colombia: una pareja paseando por Cartagena, las palmas de
+  cera del Cocora, Monserrate, la Piedra del Peñol y el Cabo San Juan del Tayrona. Más allá de
+  Europa: arrecife de coral y Kioto. Van recortadas a la tarjeta y con un fundido entre el final y
+  el principio para que el bucle no salte. La de **San Andrés** es una foto real de Johnny Cay
+  (Wikimedia Commons, CC BY 3.0, acreditada en /creditos) con un acercamiento lento de ida y
+  vuelta. No hay vídeo libre de la isla cuyo origen se pueda comprobar, y los clips «del Caribe»
+  de Pexels son de otros sitios.
 - **«¿Con quién viajas?» (5): escenas generadas con IA** (Higgsfield, Kling 4.0 a 720p, con el
   mismo fotograma al principio y al final). Llevan la marca «IA» y la sección el aviso «Imágenes
   y vídeos generados con IA».
@@ -127,6 +132,15 @@ Para cambiar una: `npm run video:card -- <id> clip.mp4 --desde=0 --dur=5 --aspec
 `src/assets/photos/cards/<id>.jpg` (`--x`/`--y` sitúan el recorte; en las panorámicas de Australia
 y Japón, sin `--aspecto` y con `--ancho=960`). Luego pon `video: { base: '<id>', ai: false }` en la
 tarjeta de `src/config/site.ts` (`ai: true` si es un vídeo generado con IA).
+
+Si un destino solo tiene foto (como San Andrés), el movimiento de cámara se hace antes con
+ffmpeg y luego se pasa por el mismo script. El acercamiento va y vuelve (coseno), así que el bucle
+cierra solo, sin `--bucle`:
+
+```sh
+ffmpeg -i foto.jpg -vf "crop=<4:5 de la foto>,scale=2*iw:2*ih:flags=lanczos,zoompan=z='1+0.07*(1-cos(2*PI*on/150))/2':x='iw/2-(iw/zoom/2)':y='ih*0.47-(ih/zoom*0.47)':d=150:s=720x900:fps=30,format=yuv420p" -frames:v 150 -crf 10 clip.mp4
+npm run video:card -- <id> clip.mp4 --aspecto=4:5 --poster
+```
 
 ## Logotipo y archivos de marca
 

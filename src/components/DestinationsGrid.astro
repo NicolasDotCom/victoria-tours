@@ -1,6 +1,6 @@
 ---
-// Catálogo en bloque oscuro: Europa (8 tarjetas verticales) y Más allá de Europa (2 panorámicas).
-// En móvil, cada bloque es un carrusel con scroll-snap (sin JS).
+// Catálogo en bloque oscuro: Europa (8 tarjetas verticales), Colombia (6, en 3 columnas) y Más
+// allá de Europa (2 panorámicas). En móvil, cada bloque es un carrusel con scroll-snap (sin JS).
 import { experiences } from '../config/site';
 import DestinationCard from './DestinationCard.astro';
 import Icon from './Icon.astro';
@@ -10,6 +10,11 @@ const groups = [
     id: 'europa',
     title: 'Europa',
     note: `${experiences.filter((e) => e.group === 'europa').length} rutas para empezar a soñar`,
+  },
+  {
+    id: 'colombia',
+    title: 'Colombia',
+    note: 'Del Caribe a los Andes: playas, café y ciudades con alma.',
   },
   {
     id: 'mundo',
@@ -54,13 +59,17 @@ const groups = [
               </p>
             )}
             <ul
-              class:list={['rail dest-grid mt-4 sm:mt-10', group.id === 'mundo' && 'dest-grid-wide']}
+              class:list={[
+                'rail dest-grid mt-4 sm:mt-10',
+                group.id === 'mundo' && 'dest-grid-wide',
+                group.id === 'colombia' && 'dest-grid-3',
+              ]}
               role="list"
               aria-labelledby={`grupo-${group.id}`}
             >
               {items.map((exp) => (
                 <li>
-                  <DestinationCard experience={exp} wide={group.id === 'mundo'} />
+                  <DestinationCard experience={exp} wide={group.id === 'mundo'} threeCols={group.id === 'colombia'} />
                 </li>
               ))}
             </ul>

@@ -10,12 +10,16 @@ interface Props {
   experience: Experience;
   /** Tarjeta panorámica (destinos fuera de Europa). */
   wide?: boolean;
+  /** En rejilla de 3 columnas (Colombia): tarjetas más anchas. */
+  threeCols?: boolean;
 }
-const { experience: exp, wide = false } = Astro.props;
+const { experience: exp, wide = false, threeCols = false } = Astro.props;
 const titleId = `exp-${exp.id}-title`;
 const sizes = wide
   ? '(min-width: 86rem) 39rem, (min-width: 40rem) 46vw, 82vw'
-  : '(min-width: 86rem) 19rem, (min-width: 64rem) 22vw, (min-width: 40rem) 46vw, 82vw';
+  : threeCols
+    ? '(min-width: 86rem) 26rem, (min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 82vw'
+    : '(min-width: 86rem) 19rem, (min-width: 64rem) 22vw, (min-width: 40rem) 46vw, 82vw';
 ---
 
 <article
